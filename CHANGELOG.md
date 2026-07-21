@@ -2,6 +2,16 @@
 
 All notable changes to Aetheris are documented here.
 
+## 0.4.4 — Foundation completion (all package templates)
+
+### Added (documentation only)
+- Essential foundation docs for `ts-lib` and `ts-cli` (coding, tech-stack, testing, security, vision, roadmap, limitations, contributing, AI checklist)
+- `ts-cli` Environment.md; PRD living document aligned to 1.0 surface
+- Generator tests assert foundation files on lib/cli templates
+
+### Notes
+- No CLI feature changes; architecture frozen
+
 ## 0.4.3 — Foundation completion (docs)
 
 ### Added (documentation only — no product features)

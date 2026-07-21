@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| Version | **0.4.3** |
-| Phase | Foundation completion (engineering docs spine) |
+| Version | **0.4.4** |
+| Phase | Foundation complete (all package templates) |
 | Architecture | Modular Monolith · Clean Architecture |
 | Stack | Node.js · TypeScript · Commander · Handlebars |
 | Package manager | pnpm |

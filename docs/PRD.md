@@ -1,19 +1,26 @@
-# PRD — Aetheris v0.1
+# PRD — Aetheris (living)
+
+Cross-references: [Product-Scope.md](./Product-Scope.md) · [COMPATIBILITY.md](./COMPATIBILITY.md) · [Vision.md](./Vision.md) · [Roadmap.md](./Roadmap.md)
+
+Historical v0.1 acceptance is retained below as provenance. **Authoritative public contract for 1.0:** [COMPATIBILITY.md](./COMPATIBILITY.md).
+
+---
 
 ## Summary
 
-Ship a documented, extensible CLI that can generate a production-oriented TypeScript project foundation with AI context and architecture docs.
+Aetheris is an **AI Software Engineering Framework** delivered as a CLI. It generates production-oriented TypeScript foundations (structure, docs, `.ai/` context, architecture spine) so humans and AI assistants stay consistent for years.
 
 ## Goals
 
-1. Establish an AI-navigable repository for Aetheris itself  
-2. Provide `aetheris init <name>` that materializes a default template  
-3. Encode architecture as code boundaries (domain / application / infrastructure / CLI)  
-4. Leave clear extension points for templates and plugins  
+1. AI-navigable repository for Aetheris itself and for generated projects  
+2. `aetheris init <name>` materializes package templates with full foundation docs  
+3. Clean Architecture boundaries in the CLI codebase  
+4. Safe extension: local plugins, declarative hooks only, integrity policy  
+5. Stable public surface suitable for semver 1.0  
 
 ## Non-goals
 
-See [Product-Scope.md](./Product-Scope.md) out-of-scope table.
+See [Product-Scope.md](./Product-Scope.md). No cloud, auth product, DB product, dashboard, billing, AI chat, microservices, dynamic JS plugins, remote unsigned packs.
 
 ## Personas
 
@@ -22,48 +29,52 @@ See [Product-Scope.md](./Product-Scope.md) out-of-scope table.
 
 ## Requirements
 
-### Functional
+### Functional (current)
 
-| ID | Requirement | Priority |
-|----|-------------|----------|
-| F1 | CLI exposes `--help` and `--version` | P0 |
-| F2 | `init <name>` creates a new project directory from default template | P0 |
-| F3 | Generated project includes `.ai/` and `docs/` stubs | P0 |
-| F4 | Generated project includes TypeScript package skeleton | P0 |
-| F5 | `init` refuses to overwrite non-empty targets unless `--force` | P0 |
-| F6 | Project names validated (safe filesystem segment) | P0 |
-| F7 | Template variables rendered via Handlebars | P0 |
-| F8 | Failures emit actionable CLI errors (non-zero exit) | P1 |
-| F9 | Plugin list command (when M2 ships) | P2 |
+| ID | Requirement | Status |
+|----|-------------|--------|
+| F1 | `--help` / `--version` | Done |
+| F2 | `init <name>` + package templates | Done |
+| F3 | Generated projects include `.ai/` + engineering docs | Done |
+| F4 | TypeScript package skeleton | Done |
+| F5 | Non-empty target requires `--force` | Done |
+| F6 | Safe project name segment | Done |
+| F7 | Handlebars templates | Done |
+| F8 | Coded errors + exit codes | Done |
+| F9 | `plugins list\|validate\|hash` | Done |
+| F10 | `templates list`, `doctor`, dry-run, `--diff` | Done |
+| F11 | Config file defaults | Done |
+| F12 | Declarative hooks (`log`) + integrity (no plugin.json self-hash) | Done |
 
 ### Non-functional
 
-| ID | Requirement | Priority |
-|----|-------------|----------|
-| N1 | Runs on Windows, macOS, Linux (Node LTS) | P0 |
-| N2 | Core generate works offline | P0 |
-| N3 | Domain logic unit-tested | P0 |
-| N4 | `init` covered by integration test in temp dir | P0 |
-| N5 | Documentation complete enough for cold AI start | P0 |
-| N6 | No secrets required for core flows | P0 |
+| ID | Requirement | Status |
+|----|-------------|--------|
+| N1 | Windows / macOS / Linux, Node ≥ 20 | Done |
+| N2 | Core generate offline | Done |
+| N3 | Domain + integration + CLI smoke tests | Done |
+| N4 | Cold AI start via docs spine | Done |
+| N5 | No secrets for core flows | Done |
+| N6 | Pack install smoke path | Done |
 
 ## UX
 
 ```text
-$ aetheris init inventory-api
+$ aetheris init inventory-api --yes
 ✔ Created inventory-api
   Template: default-ts-app
   Next: cd inventory-api && pnpm install && cat .ai/AI_CONTEXT.md
+
+$ aetheris init knowledge-os -d E:/Kerjaan/Code/Live --yes
+# name is single segment; parent via --directory
 ```
 
-## Acceptance criteria (v0.1)
+## Acceptance (1.0 readiness)
 
-- [x] Docs spine present  
-- [x] `pnpm build` produces runnable CLI  
-- [x] `aetheris --version` → current package version (`0.2.0+`)  
-- [x] `aetheris init demo` creates expected files  
-- [x] `pnpm test` passes  
-- [x] Architecture layers respected in `src/`  
+- [x] Docs spine + COMPATIBILITY + foundation completion  
+- [x] All three package templates produce usable foundations  
+- [x] `pnpm test` + `pnpm build` + pack smoke  
+- [ ] Maintainer dogfood + tag `v1.0.0`  
 
 ## Metrics
 
@@ -72,10 +83,4 @@ $ aetheris init inventory-api
 
 ## Risks
 
-- Template drift vs docs  
-- Over-abstracted plugins before value  
-- Windows path edge cases  
-
-## Open questions
-
-Resolved defaults for v0.1: package `aetheris`, pnpm, Vitest, ESM, MIT, single package.
+See [Risk-Register.md](./Risk-Register.md).

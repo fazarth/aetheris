@@ -1,0 +1,22 @@
+# Testing Strategy — {{projectName}}
+
+## Goals
+
+Protect public API behavior and prevent regressions for consumers.
+
+## Layers
+
+| Layer | Focus |
+|-------|--------|
+| Unit | Pure logic, edge cases |
+| Integration | Optional: file/network fakes if the lib touches I/O |
+
+## When shipping
+
+- Happy path + invalid input for each public export.  
+- Snapshot only when stable and intentional.
+
+## Done
+
+- [ ] Tests green  
+- [ ] Types emit cleanly (`tsc`)  

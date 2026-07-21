@@ -1,0 +1,35 @@
+# Coding Guidelines — {{projectName}}
+
+Cross-references: [Architecture.md](./Architecture.md) · [Tech-Stack.md](./Tech-Stack.md) · [Security.md](./Security.md)
+
+## Naming
+
+| Kind | Convention |
+|------|------------|
+| Modules | `kebab-case.ts` |
+| Types / classes | `PascalCase` |
+| Functions | `camelCase` |
+| Public exports | Stable, documented names |
+
+## Library boundaries
+
+- Public API lives in `src/index.ts` (or documented entry).  
+- Prefer pure functions for domain logic; keep side effects at edges.  
+- Do not leak Node-only APIs in browser-targeted packages without dual builds.  
+- Breaking public API → major version.
+
+## Errors
+
+- Typed errors for expected failures.  
+- Never throw strings.  
+- Document error cases for public functions.
+
+## Testing
+
+See [Testing-Strategy.md](./Testing-Strategy.md). Public functions need unit coverage.
+
+## Documentation
+
+- README = consumer quick start.  
+- ADRs for non-obvious package shape decisions.  
+- Keep `.ai/` accurate for AI contributors.

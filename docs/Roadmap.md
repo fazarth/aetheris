@@ -6,7 +6,8 @@
 |---------|--------|--------|
 | 0.1.0–0.4.1 | Foundation → hardening | Done |
 | 0.4.2 | RC remediation (stability contract, CI, pack smoke) | Done |
-| **0.4.3** | **Foundation completion docs (framework + default-ts-app)** | **Done** |
+| 0.4.3 | Foundation completion (framework + default-ts-app) | Done |
+| **0.4.4** | **Foundation completion (ts-lib + ts-cli + PRD refresh)** | **Done** |
 | **1.0.0** | **Stable CLI surface** | **Ready after dogfood** |
 
 ## v1.0 exit criteria (stability only)
@@ -18,6 +19,8 @@
 - [x] OSS metadata + SECURITY/CONTRIBUTING/RELEASE  
 - [x] Engineering foundation docs (coding, testing, deploy, env, risks, glossary, …)  
 - [x] Generated `default-ts-app` foundation pack expanded  
+- [x] `ts-lib` / `ts-cli` essential foundation packs  
+- [x] Living PRD aligned to shipped surface  
 - [ ] Tag `v1.0.0` after short dogfood (maintainer)
 
 ## Explicitly not scheduled for 1.0

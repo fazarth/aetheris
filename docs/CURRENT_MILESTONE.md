@@ -2,21 +2,20 @@
 
 | Field | Value |
 |-------|--------|
-| Milestone | **v0.4.2 / RC → v1.0.0** |
-| Theme | Stability contract + engineering foundation docs |
-| Status | RC remediation complete; foundation docs sprint; tag 1.0.0 after dogfood |
+| Milestone | **v0.4.4 → v1.0.0** |
+| Theme | Foundation complete; stability dogfood |
+| Status | Engineering docs complete for framework + all package templates |
 
-## Milestone objectives
+## Objectives
 
 1. Freeze public CLI surface (`COMPATIBILITY.md`).  
-2. Prove pack install (`pack:smoke`).  
-3. CI + CLI smoke.  
-4. Complete long-lived engineering docs (this foundation sprint).  
+2. Prove pack install + CI + CLI smoke.  
+3. Complete long-lived engineering docs for framework and generators.  
 
 ## Exit to v1.0.0
 
-See [Roadmap.md](./Roadmap.md) v1.0 checklist. Remaining maintainer action: dogfood + git tag (optional npm publish).
+See [Roadmap.md](./Roadmap.md). Remaining: short maintainer dogfood + git tag (optional npm publish).
 
-## Next milestone (post-1.0, not started)
+## Next (post-1.0 only)
 
-Only after 1.0 tag: consider signed remote packs, automation exit codes for `--diff`, maintainability splits — never as silent scope creep.
+Signed remote packs · `--diff` would-change exit code · CLI module split — never as silent scope creep.

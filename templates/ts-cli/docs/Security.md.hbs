@@ -1,0 +1,14 @@
+# Security — {{projectName}}
+
+CLI baseline.
+
+## Principles
+
+- Validate all user input (paths, flags).  
+- Never run shell with untrusted strings.  
+- No secrets in argv logs.  
+- Refuse unsafe overwrites unless `--force` (if you add write commands).
+
+## Trust
+
+Treat cwd and user-supplied paths carefully (path traversal). Prefer resolving then checking containment when writing files.

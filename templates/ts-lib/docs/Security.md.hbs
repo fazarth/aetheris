@@ -1,0 +1,20 @@
+# Security — {{projectName}}
+
+Library baseline (not a full app).
+
+## Principles
+
+- No secrets in the package.  
+- Validate untrusted input at public API boundaries.  
+- Avoid `eval` / dynamic code execution.  
+- Minimize dependencies; review new ones.
+
+## Supply chain
+
+- Commit lockfile for the repo.  
+- Prefer well-maintained deps with small surface.  
+- Document any intentional network calls (default: none).
+
+## Consumers
+
+Document security assumptions in README (what the lib trusts, what callers must validate).

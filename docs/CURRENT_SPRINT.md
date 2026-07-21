@@ -4,30 +4,29 @@ Cross-references: [CURRENT_MILESTONE.md](./CURRENT_MILESTONE.md) · [Roadmap.md]
 
 ## Sprint name
 
-**Foundation Completion** — engineering documentation for framework + generated apps
+**Foundation Completion** (framework + all package templates)
 
 ## Goal
 
-Complete professional docs so humans and AI share one source of truth, without product feature work.
+Complete professional engineering documentation for Aetheris and every shipped package template — no product features.
 
 ## Done
 
-- [x] Coding-Guidelines, Testing-Strategy, Deployment, Environment  
-- [x] Known-Limitations, Risk-Register, Glossary  
-- [x] CURRENT_SPRINT / CURRENT_MILESTONE  
-- [x] Security expanded for generated apps  
-- [x] Tech-Stack as decision record  
-- [x] `default-ts-app` foundation pack expanded  
-- [x] README / AI_CONTEXT / Roadmap / CHANGELOG cross-links  
+- [x] Framework spine (coding, testing, deploy, env, risks, glossary, sprint/milestone)  
+- [x] `default-ts-app` full foundation pack  
+- [x] `ts-lib` / `ts-cli` essential foundation packs  
+- [x] Living PRD + cross-links  
+- [x] Tests assert foundation files on lib/cli  
 
 ## Out of sprint
 
 - New CLI features  
 - Architecture redesign  
 - Remote plugins  
+- Tagging v1.0.0 (maintainer dogfood)
 
 ## Definition of done
 
-- Meaningful non-empty docs  
-- Cross-referenced, non-contradictory with COMPATIBILITY  
-- Tests still green  
+- All package templates generate meaningful non-empty docs  
+- COMPATIBILITY still authoritative for CLI surface  
+- `pnpm test` green  

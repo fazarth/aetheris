@@ -92,6 +92,9 @@ describe('0.2 generator depth', () => {
     expect(lib.dryRun).toBe(false);
     expect(lib.writtenFiles).toContain('src/index.ts');
     expect(lib.writtenFiles).toContain('docs/ADR/0002-library-package-shape.md');
+    expect(lib.writtenFiles).toContain('docs/Coding-Guidelines.md');
+    expect(lib.writtenFiles).toContain('docs/Security.md');
+    expect(lib.writtenFiles).toContain('CONTRIBUTING.md');
 
     const cliTarget = path.join(parent, 'my-cli');
     const cli = await container.initProject.execute({
@@ -103,6 +106,9 @@ describe('0.2 generator depth', () => {
     expect(cli.templateId).toBe('ts-cli');
     expect(cli.writtenFiles).toContain('src/cli.ts');
     expect(cli.writtenFiles).toContain('docs/ADR/0002-thin-cli-adapter.md');
+    expect(cli.writtenFiles).toContain('docs/Coding-Guidelines.md');
+    expect(cli.writtenFiles).toContain('docs/Environment.md');
+    expect(cli.writtenFiles).toContain('CONTRIBUTING.md');
   });
 
   it('loads aetheris.config.json defaults', async () => {

@@ -1,0 +1,19 @@
+# Tech Stack — {{projectName}}
+
+Cross-references: [Architecture.md](./Architecture.md) · [ADR/](./ADR/)
+
+| Choice | Why | Alternatives | Notes |
+|--------|-----|--------------|-------|
+| TypeScript (strict) | Safe public API | JS | Keep `declaration` emit |
+| Node ≥ 20 / ESM | Modern consumers | CJS dual | Dual-publish only if required |
+| Minimal runtime deps | Smaller attack surface | Frameworks | Prefer zero deps for libs |
+
+## Version policy
+
+- Semver for **public exports**.  
+- Lockfile for contributors.  
+- Security patches as patch releases.
+
+## Upgrade
+
+Document major dependency bumps in CHANGELOG. Add ADR if package shape changes.

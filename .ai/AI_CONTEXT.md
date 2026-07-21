@@ -5,10 +5,10 @@
 | Field | Value |
 |-------|--------|
 | Name | Aetheris |
-| Version | 0.4.3 (from package.json) |
+| Version | 0.4.4 (from package.json) |
 | Type | AI Software Engineering Framework (CLI generator) |
-| Phase | Foundation completion → 1.0 dogfood |
-| Milestone | v0.4.3 |
+| Phase | Foundation complete → 1.0 dogfood |
+| Milestone | v0.4.4 |
 | Architecture | Modular Monolith |
 | Backend runtime | Node.js + TypeScript (ESM) |
 | CLI | Commander |
@@ -48,6 +48,7 @@ Cloud · Auth product · DB product · Dashboard · Billing · AI Chat · Micros
 - [x] Stability contract + CI + pack smoke  
 - [x] Full engineering foundation docs (framework)  
 - [x] Expanded `default-ts-app` foundation documentation pack  
+- [x] Essential foundation packs for `ts-lib` and `ts-cli`  
 - [ ] Tag v1.0.0 after dogfood  
 
 ## Assistant rules

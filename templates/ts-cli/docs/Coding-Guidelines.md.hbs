@@ -1,0 +1,21 @@
+# Coding Guidelines — {{projectName}}
+
+Cross-references: [Architecture.md](./Architecture.md) · [Tech-Stack.md](./Tech-Stack.md) · [Security.md](./Security.md)
+
+## CLI structure
+
+- Thin adapter in `src/cli.ts` (parse argv → call use cases / pure functions).  
+- Keep business logic out of the CLI layer.  
+- Exit non-zero on failure; print actionable errors.
+
+## Naming
+
+Same as typical TS projects: `kebab-case` files, `PascalCase` types, `camelCase` functions.
+
+## Errors
+
+Map domain errors to clear stderr messages and exit codes. Avoid stack traces for expected validation failures.
+
+## Logging
+
+User-facing progress on stdout; diagnostics on stderr. No secrets.
