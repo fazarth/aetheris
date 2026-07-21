@@ -106,6 +106,7 @@ Hooks are **declarative only** (`log`). Dynamic plugin JavaScript is not execute
 Prompts for role-based AI sessions live in [`prompts/`](prompts/).
 
 **CI tip:** always pass `--yes` (or non-TTY) for `init` in automation.
+
 ---
 
 ## Architecture (summary)
