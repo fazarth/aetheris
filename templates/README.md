@@ -2,10 +2,32 @@
 
 Generator packs consumed by `aetheris init`.
 
-## Packs
+## Package packs
 
 | Id | Description |
 |----|-------------|
-| `default-ts-app` | TypeScript modular app + `.ai` + `docs` spine |
+| `default-ts-app` | Modular TypeScript app + `.ai` + docs + ADR spine |
+| `ts-lib` | TypeScript library package |
+| `ts-cli` | TypeScript CLI with bin entry |
 
-Each pack requires `template.json` and template files (optional `.hbs` suffix stripped on output when present — currently paths may include `.hbs` and are rendered as filenames too).
+## Plugin packs
+
+Local plugins may add packs under `.aetheris/plugins/<name>/templates/<id>/`.
+
+## Layout
+
+Each pack requires `template.json` and template files. Optional `.hbs` suffix is stripped on output after Handlebars rendering.
+
+## Config defaults
+
+Optional `aetheris.config.json` in cwd:
+
+```json
+{
+  "template": "default-ts-app",
+  "directory": ".",
+  "description": "My project"
+}
+```
+
+CLI flags override config.

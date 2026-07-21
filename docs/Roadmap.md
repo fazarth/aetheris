@@ -33,23 +33,25 @@
 - [x] Built-in plugin registration path (`core`)  
 - [x] `aetheris plugins list`  
 - [x] Docs + tests for plugin loading  
+- [x] Plugin template packs wired into `init`  
 
-**M2 note:** discovery + list shipped. Plugin template packs are wired into `init` via composite repository (package wins on id collision).
+## Version 0.2.0 — Generator Depth
 
-## Version 0.2.x — Generator Depth (in progress)
+**Status:** Done  
 
 - [x] Plugin-contributed template roots wired into `ITemplateRepository`  
 - [x] `aetheris templates list`  
-- [ ] Additional package template packs (e.g. library-only, CLI-only)  
-- [ ] Dry-run mode  
-- [ ] Config file for defaults  
-- [ ] Richer generated Architecture/ADR stubs  
+- [x] Additional package template packs (`ts-lib`, `ts-cli`)  
+- [x] Dry-run mode (`init --dry-run`)  
+- [x] Config file defaults (`aetheris.config.json`)  
+- [x] Richer generated Architecture/ADR stubs  
 
 ## Version 0.3.x — Extensibility (planned)
 
 - Hook system maturity (`beforeGenerate` / `afterGenerate`)  
 - Third-party template layout specification  
 - Integrity checks for external packs  
+- Interactive prompts  
 
 ## Explicitly not scheduled
 

@@ -1,0 +1,7 @@
+{
+  "id": "ts-lib",
+  "name": "TypeScript Library",
+  "version": "0.1.0",
+  "description": "Minimal TypeScript library package with .ai spine and tests stub",
+  "engine": "handlebars"
+}

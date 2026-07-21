@@ -53,7 +53,7 @@ composition → everything (wiring only)
 
 | Use case | Responsibility |
 |----------|----------------|
-| `InitProject` | Validate → resolve template → render → write → report |
+| `InitProject` | Validate → resolve template → render → write (or dry-run plan) |
 | `GetVersion` | Return package version string |
 | `LoadPlugins` | Register built-ins, discover local plugins, populate registry |
 | `ListPlugins` | Return sorted loaded plugin descriptors |
@@ -69,6 +69,7 @@ composition → everything (wiring only)
 | `ILogger` | info, warn, error, success |
 | `IPluginRegistry` | register / list / get plugin descriptors |
 | `IPluginDiscovery` | discover plugin descriptors from a source |
+| `IConfigLoader` | load optional `aetheris.config.json` defaults |
 | `IClock` | now() (optional; testability) |
 
 ## Plugin model
@@ -104,9 +105,11 @@ See `examples/plugins/` for a sample local plugin + `hello-lib` template.
 
 Convention over configuration:
 
-- Default template: `default-ts-app`  
-- Default target: `./<name>`  
-- Override later via flags/config (not required for first slice)  
+- Default template: `default-ts-app` (overridable via `aetheris.config.json` or `--template`)  
+- Default target: `./<name>` under cwd or config `directory`  
+- Package templates: `default-ts-app`, `ts-lib`, `ts-cli`  
+- `init --dry-run` plans files without writing  
+- CLI flags override config file values  
 
 ## Error model
 
@@ -127,6 +130,7 @@ Use typed application errors (e.g. `ValidationError`, `TargetExistsError`, `Temp
 | [0003](./ADR/0003-typescript-node-cli.md) | TS + Node CLI stack |
 | [0004](./ADR/0004-handlebars-templates.md) | Handlebars |
 | [0005](./ADR/0005-plugin-provider-model.md) | Provider + plugin |
+| [0006](./ADR/0006-config-and-dry-run.md) | Config defaults + dry-run |
 
 ## Future considerations
 

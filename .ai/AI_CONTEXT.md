@@ -5,10 +5,10 @@
 | Field | Value |
 |-------|--------|
 | Name | Aetheris |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Type | AI Software Engineering Framework (CLI generator) |
-| Phase | Architecture / Project Foundation |
-| Milestone | Project Foundation |
+| Phase | Generator Depth complete; Extensibility next |
+| Milestone | v0.2.0 Generator Depth |
 | Architecture | Modular Monolith |
 | Backend runtime | Node.js + TypeScript (ESM) |
 | CLI | Commander |
@@ -101,9 +101,13 @@ examples/
 - [x] Plugin discovery + `plugins list` (M2; local `plugin.json`, built-in `core`)
 - [x] Plugin-contributed template packs in generator (`templates/` under plugin root)
 - [x] `aetheris templates list`
-- [ ] Multiple package template packs
-- [ ] Interactive prompts / config file
-- [ ] Dry-run mode
+- [x] Package templates: `default-ts-app`, `ts-lib`, `ts-cli`
+- [x] Config defaults: `aetheris.config.json`
+- [x] Dry-run: `init --dry-run`
+- [x] Richer generated ADR stubs on default / lib / cli packs
+- [ ] Interactive prompts
+- [ ] Generate hooks (`beforeGenerate` / `afterGenerate`)
+
 ## Notes for assistants
 
 You are not a code generator. Act as Principal Architect + Senior engineers + Security + Reviewer. Design first; implement only when architecture is clear and approved.

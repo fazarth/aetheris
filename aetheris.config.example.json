@@ -1,0 +1,5 @@
+{
+  "template": "default-ts-app",
+  "directory": ".",
+  "description": "Optional default description for aetheris init"
+}

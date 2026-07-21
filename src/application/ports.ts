@@ -1,5 +1,6 @@
 import type { PluginDescriptor } from '../domain/plugin.js';
 import type {
+  AetherisConfig,
   GenerateResult,
   TemplateManifest,
   TemplateSummary,
@@ -47,4 +48,8 @@ export interface IPluginDiscovery {
   discover(): Promise<readonly PluginDescriptor[]>;
 }
 
-export type { GenerateResult, TemplateSummary };
+export interface IConfigLoader {
+  load(): Promise<AetherisConfig>;
+}
+
+export type { GenerateResult, TemplateSummary, AetherisConfig };

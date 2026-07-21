@@ -1,0 +1,19 @@
+# Architecture — {{projectName}}
+
+## Style
+
+Library package (single module surface) with optional internal layers.
+
+```
+src/
+  index.ts      # public exports only
+  internal/     # implementation details (optional)
+```
+
+## Public API
+
+Export only from `src/index.ts`. Do not leak internals.
+
+## Decisions
+
+See `docs/ADR/`.

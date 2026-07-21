@@ -6,6 +6,7 @@ import { DEFAULT_TEMPLATE_ID } from '../../version.js';
 
 export function buildProgram(container: ApplicationContainer): Command {
   const program = new Command();
+  const cfg = container.config;
 
   program
     .name('aetheris')
@@ -18,20 +19,35 @@ export function buildProgram(container: ApplicationContainer): Command {
     .command('init')
     .description('Generate a new project foundation from a template')
     .argument('<name>', 'project name (single path segment)')
-    .option('-t, --template <id>', 'template id', DEFAULT_TEMPLATE_ID)
-    .option('-d, --directory <path>', 'parent directory (default: cwd)')
-    .option('--description <text>', 'project description')
+    .option(
+      '-t, --template <id>',
+      'template id',
+      cfg.template ?? DEFAULT_TEMPLATE_ID,
+    )
+    .option(
+      '-d, --directory <path>',
+      'parent directory (default: cwd or config)',
+      cfg.directory,
+    )
+    .option(
+      '--description <text>',
+      'project description',
+      cfg.description,
+    )
     .option('-f, --force', 'allow non-empty target directory', false)
+    .option('--dry-run', 'preview files without writing', false)
     .action(async (name: string, options: {
       template: string;
       directory?: string;
       description?: string;
       force?: boolean;
+      dryRun?: boolean;
     }) => {
       const parent = options.directory
         ? container.fs.resolve(options.directory)
         : container.fs.resolve(process.cwd());
       const targetDirectory = path.join(parent, name);
+      const dryRun = Boolean(options.dryRun);
 
       try {
         const result = await container.initProject.execute({
@@ -40,18 +56,30 @@ export function buildProgram(container: ApplicationContainer): Command {
           templateId: options.template,
           force: Boolean(options.force),
           description: options.description,
+          dryRun,
         });
 
         container.logger.info('');
         container.logger.info(`  Template : ${result.templateId}`);
         container.logger.info(`  Location : ${result.targetDirectory}`);
-        container.logger.info(`  Files    : ${result.writtenFiles.length}`);
+        container.logger.info(
+          `  Files    : ${result.writtenFiles.length}${result.dryRun ? ' (dry-run)' : ''}`,
+        );
+        if (result.dryRun) {
+          container.logger.info('');
+          container.logger.info('Would write:');
+          for (const file of result.writtenFiles) {
+            container.logger.info(`  - ${file}`);
+          }
+        }
         container.logger.info('');
-        container.logger.info('Next steps:');
-        container.logger.info(`  cd ${result.projectName}`);
-        container.logger.info('  pnpm install');
-        container.logger.info('  cat .ai/AI_CONTEXT.md');
-        container.logger.info('');
+        if (!result.dryRun) {
+          container.logger.info('Next steps:');
+          container.logger.info(`  cd ${result.projectName}`);
+          container.logger.info('  pnpm install');
+          container.logger.info('  cat .ai/AI_CONTEXT.md');
+          container.logger.info('');
+        }
       } catch (error) {
         reportError(error, container);
       }

@@ -1,0 +1,20 @@
+# Architecture — {{projectName}}
+
+## Style
+
+CLI adapter over application/domain logic.
+
+```
+src/
+  cli.ts           # argv parsing + process exit
+  application/     # use cases (optional growth)
+  domain/          # pure rules (optional growth)
+```
+
+## Dependency rule
+
+CLI may call application/domain. Domain must not import CLI or Node process APIs.
+
+## Decisions
+
+See `docs/ADR/`.

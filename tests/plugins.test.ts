@@ -41,7 +41,9 @@ describe('Plugin registry and discovery', () => {
     expect(plugins).toHaveLength(1);
     expect(plugins[0]?.id).toBe('core');
     expect(plugins[0]?.source).toBe('builtin');
-    expect(plugins[0]?.templates).toContain('default-ts-app');
+    expect(plugins[0]?.templates).toEqual(
+      expect.arrayContaining(['default-ts-app', 'ts-lib', 'ts-cli']),
+    );
   });
 
   it('discovers local plugin.json packs', async () => {

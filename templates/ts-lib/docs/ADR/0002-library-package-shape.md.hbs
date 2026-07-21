@@ -1,0 +1,18 @@
+# ADR 0002 — Library Package Shape
+
+## Status
+
+Accepted
+
+## Context
+
+{{projectName}} is a reusable library, not an application.
+
+## Decision
+
+Ship a single TypeScript ESM package with a narrow public surface via `src/index.ts`.
+
+## Consequences
+
+- Positive: simple versioning and consumption
+- Negative: multi-package monorepo deferred until needed

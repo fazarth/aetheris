@@ -1,0 +1,18 @@
+# ADR 0002 — Modular Monolith
+
+## Status
+
+Accepted
+
+## Context
+
+{{projectName}} needs clear internal modules without operational cost of distributed systems.
+
+## Decision
+
+Implement as a **modular monolith** with Clean Architecture layers.
+
+## Consequences
+
+- Positive: simple deploy/debug, strong boundaries
+- Negative: requires discipline to avoid a ball of mud

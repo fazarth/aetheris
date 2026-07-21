@@ -1,5 +1,5 @@
 import type { PluginDescriptor } from '../domain/plugin.js';
-import { AETHERIS_VERSION, DEFAULT_TEMPLATE_ID } from '../version.js';
+import { AETHERIS_VERSION } from '../version.js';
 
 export function createCorePlugin(): PluginDescriptor {
   return {
@@ -7,8 +7,8 @@ export function createCorePlugin(): PluginDescriptor {
     name: 'Aetheris Core',
     version: AETHERIS_VERSION,
     description:
-      'Built-in core plugin. Provides the default-ts-app template pack.',
+      'Built-in core plugin. Ships package template packs: default-ts-app, ts-lib, ts-cli.',
     source: 'builtin',
-    templates: [DEFAULT_TEMPLATE_ID],
+    templates: ['default-ts-app', 'ts-lib', 'ts-cli'],
   };
 }

@@ -25,6 +25,7 @@ export class InitProject {
   async execute(request: GenerateRequest): Promise<GenerateResult> {
     const projectName = ProjectName.create(request.projectName);
     const templateId = request.templateId.trim();
+    const dryRun = Boolean(request.dryRun);
 
     if (!templateId) {
       throw new ValidationError('Template id is required.');
@@ -32,7 +33,9 @@ export class InitProject {
 
     const targetDirectory = this.deps.fs.resolve(request.targetDirectory);
 
-    await this.assertTargetWritable(targetDirectory, request.force);
+    if (!dryRun) {
+      await this.assertTargetWritable(targetDirectory, request.force);
+    }
 
     let manifest;
     try {
@@ -60,7 +63,9 @@ export class InitProject {
       templateName: manifest.name,
     };
 
-    await this.deps.fs.ensureDir(targetDirectory);
+    if (!dryRun) {
+      await this.deps.fs.ensureDir(targetDirectory);
+    }
 
     const writtenFiles: string[] = [];
 
@@ -76,23 +81,33 @@ export class InitProject {
         ? source
         : this.deps.engine.render(source, variables);
 
-      const absolutePath = this.deps.fs.join(targetDirectory, renderedPath);
-      await this.deps.fs.ensureDir(this.deps.fs.dirname(absolutePath));
-      await this.deps.fs.writeFile(absolutePath, renderedContent);
+      if (!dryRun) {
+        const absolutePath = this.deps.fs.join(targetDirectory, renderedPath);
+        await this.deps.fs.ensureDir(this.deps.fs.dirname(absolutePath));
+        await this.deps.fs.writeFile(absolutePath, renderedContent);
+      }
+
       writtenFiles.push(renderedPath.replace(/\\/g, '/'));
     }
 
     writtenFiles.sort();
 
-    this.deps.logger.success(
-      `Created ${projectName.value} (${writtenFiles.length} files) from template ${manifest.id}`,
-    );
+    if (dryRun) {
+      this.deps.logger.success(
+        `Dry run: would create ${projectName.value} (${writtenFiles.length} files) from template ${manifest.id}`,
+      );
+    } else {
+      this.deps.logger.success(
+        `Created ${projectName.value} (${writtenFiles.length} files) from template ${manifest.id}`,
+      );
+    }
 
     return {
       projectName: projectName.value,
       targetDirectory,
       templateId: manifest.id,
       writtenFiles,
+      dryRun,
     };
   }
 
@@ -124,7 +139,6 @@ export class InitProject {
     );
   }
 
-  /** Template sources may end with `.hbs`; emit without that suffix. */
   private stripHandlebarsExtension(relativePath: string): string {
     return relativePath.replace(/\.hbs$/i, '');
   }

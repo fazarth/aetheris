@@ -1,0 +1,7 @@
+{
+  "id": "ts-cli",
+  "name": "TypeScript CLI",
+  "version": "0.1.0",
+  "description": "Minimal TypeScript CLI package with bin entry and .ai spine",
+  "engine": "handlebars"
+}

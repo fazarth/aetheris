@@ -1,0 +1,18 @@
+# ADR 0002 — Thin CLI Adapter
+
+## Status
+
+Accepted
+
+## Context
+
+CLI frameworks and process I/O change more often than core logic.
+
+## Decision
+
+Keep `cli.ts` as a thin adapter: parse args, call pure/application code, map errors to exit codes.
+
+## Consequences
+
+- Positive: testable core without process mocks everywhere
+- Negative: slightly more files than a single script

@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| Version | **0.1.0** |
-| Phase | Architecture → Project Foundation |
+| Version | **0.2.0** |
+| Phase | Generator Depth (complete) |
 | Architecture | Modular Monolith · Clean Architecture |
 | Stack | Node.js · TypeScript · Commander · Handlebars |
 | Package manager | pnpm |
@@ -42,8 +42,11 @@ pnpm aetheris --version
 
 # Generate a new project foundation
 pnpm aetheris init my-app
-# or after global/link install:
-# aetheris init my-app
+pnpm aetheris init my-lib --template ts-lib
+pnpm aetheris init my-cli --template ts-cli
+
+# Preview without writing files
+pnpm aetheris init preview-app --dry-run
 
 # List built-in + local plugins
 pnpm aetheris plugins list
@@ -53,6 +56,20 @@ pnpm aetheris templates list
 ```
 
 Generated projects include `.ai/`, `docs/`, and a modular TypeScript skeleton ready for AI-assisted development.
+
+### Config defaults
+
+Optional `aetheris.config.json` in the working directory (see `aetheris.config.example.json`):
+
+```json
+{
+  "template": "default-ts-app",
+  "directory": ".",
+  "description": "My project"
+}
+```
+
+CLI flags override config values.
 
 ### Local plugins
 
