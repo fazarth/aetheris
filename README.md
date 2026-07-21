@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| Version | **0.4.4** |
-| Phase | Foundation complete (all package templates) |
+| Version | **0.4.5** |
+| Phase | Canonical default-ts-app layout |
 | Architecture | Modular Monolith · Clean Architecture |
 | Stack | Node.js · TypeScript · Commander · Handlebars |
 | Package manager | pnpm |

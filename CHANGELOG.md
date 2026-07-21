@@ -2,6 +2,18 @@
 
 All notable changes to Aetheris are documented here.
 
+## 0.4.5 — Canonical generated project tree
+
+### Changed (`default-ts-app` only)
+- `CURRENT_SPRINT.md` lives under `.ai/` (not `docs/`)
+- Removed `docs/CURRENT_MILESTONE.md` from generated tree
+- Added generated `CHANGELOG.md` and `LICENSE`
+- README / AI_CONTEXT / Roadmap links match canonical layout
+
+### Notes
+- No CLI feature changes
+- `ts-lib` / `ts-cli` remain leaner packs by design
+
 ## 0.4.4 — Foundation completion (all package templates)
 
 ### Added (documentation only)

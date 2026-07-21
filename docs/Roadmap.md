@@ -7,7 +7,8 @@
 | 0.1.0–0.4.1 | Foundation → hardening | Done |
 | 0.4.2 | RC remediation (stability contract, CI, pack smoke) | Done |
 | 0.4.3 | Foundation completion (framework + default-ts-app) | Done |
-| **0.4.4** | **Foundation completion (ts-lib + ts-cli + PRD refresh)** | **Done** |
+| 0.4.4 | Foundation completion (ts-lib + ts-cli + PRD) | Done |
+| **0.4.5** | **Canonical default-ts-app tree (.ai sprint · CHANGELOG · LICENSE)** | **Done** |
 | **1.0.0** | **Stable CLI surface** | **Ready after dogfood** |
 
 ## v1.0 exit criteria (stability only)

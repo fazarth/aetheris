@@ -57,6 +57,16 @@ describe('InitProject', () => {
     expect(result.writtenFiles).toContain('package.json');
     expect(result.writtenFiles).toContain('src/main.ts');
     expect(result.writtenFiles).toContain('.ai/AI_CONTEXT.md');
+    expect(result.writtenFiles).toContain('.ai/CURRENT_SPRINT.md');
+    expect(result.writtenFiles).toContain('.ai/AI_CHECKLIST.md');
+    expect(result.writtenFiles).toContain('.ai/AI_REVIEW.md');
+    expect(result.writtenFiles).toContain('docs/Vision.md');
+    expect(result.writtenFiles).toContain('docs/PRD.md');
+    expect(result.writtenFiles).toContain('docs/Coding-Guidelines.md');
+    expect(result.writtenFiles).toContain('CHANGELOG.md');
+    expect(result.writtenFiles).toContain('LICENSE');
+    expect(result.writtenFiles).toContain('CONTRIBUTING.md');
+    expect(result.writtenFiles).not.toContain('docs/CURRENT_SPRINT.md');
     expect(result.writtenFiles.some((f) => f.endsWith('.hbs'))).toBe(false);
 
     const readme = await readFile(path.join(target, 'README.md'), 'utf8');

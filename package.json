@@ -1,6 +1,6 @@
 {
   "name": "aetheris",
-  "version": "0.4.4",
+  "version": "0.4.5",
   "description": "AI Software Engineering Framework — CLI that generates production-ready foundations for AI-assisted development",
   "type": "module",
   "license": "MIT",

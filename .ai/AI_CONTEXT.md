@@ -5,10 +5,10 @@
 | Field | Value |
 |-------|--------|
 | Name | Aetheris |
-| Version | 0.4.4 (from package.json) |
+| Version | 0.4.5 (from package.json) |
 | Type | AI Software Engineering Framework (CLI generator) |
-| Phase | Foundation complete → 1.0 dogfood |
-| Milestone | v0.4.4 |
+| Phase | Canonical generated tree · 1.0 dogfood |
+| Milestone | v0.4.5 |
 | Architecture | Modular Monolith |
 | Backend runtime | Node.js + TypeScript (ESM) |
 | CLI | Commander |
