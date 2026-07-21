@@ -14,7 +14,7 @@ Developer / AI Agent
         │
         ├── Template packs (Handlebars)
         ├── Providers (FS, logger, template engine)
-        └── Plugins (commands, hooks, packs) [seam in v0.1, discovery in M2]
+        └── Plugins (built-in + local discovery; hooks/packs contribution later)
 ```
 
 ## Logical layers
@@ -55,6 +55,8 @@ composition → everything (wiring only)
 |----------|----------------|
 | `InitProject` | Validate → resolve template → render → write → report |
 | `GetVersion` | Return package version string |
+| `LoadPlugins` | Register built-ins, discover local plugins, populate registry |
+| `ListPlugins` | Return sorted loaded plugin descriptors |
 
 ## Ports (providers)
 
@@ -64,17 +66,26 @@ composition → everything (wiring only)
 | `ITemplateEngine` | render(string, vars) → string |
 | `ITemplateRepository` | getManifest, readTemplateFile, listTemplateFiles |
 | `ILogger` | info, warn, error, success |
+| `IPluginRegistry` | register / list / get plugin descriptors |
+| `IPluginDiscovery` | discover plugin descriptors from a source |
 | `IClock` | now() (optional; testability) |
 
 ## Plugin model
 
-A plugin may register:
+### Shipped (M2)
 
-- Additional CLI commands  
-- Template packs  
+- **Built-in:** `core` plugin (declares `default-ts-app` template id)  
+- **Local discovery:** directories under `AETHERIS_PLUGINS_DIR` or `./.aetheris/plugins/<name>/plugin.json`  
+- **CLI:** `aetheris plugins list`  
+- **Policy:** built-ins win on id collision; local duplicates are skipped with a warning  
+
+### Declared for later (not yet wired into generator)
+
+- Additional CLI commands from plugins  
+- Template packs contributed into `ITemplateRepository`  
 - Lifecycle hooks: `beforeGenerate`, `afterGenerate`  
 
-v0.1 ships a **built-in default template provider** via infrastructure; formal plugin discovery is M2 (see Roadmap). Interfaces should not block M2.
+See `examples/plugins/` for a sample local manifest.
 
 ## Generation pipeline
 

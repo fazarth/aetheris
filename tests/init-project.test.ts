@@ -37,9 +37,10 @@ describe('InitProject', () => {
       success() {},
     };
 
-    const container = createContainer({
+    const container = await createContainer({
       templatesRoot,
       logger: silent,
+      disableDefaultLocalDiscovery: true,
     });
 
     const result = await container.initProject.execute({
@@ -77,7 +78,7 @@ describe('InitProject', () => {
     await mkdir(target, { recursive: true });
     await writeFile(path.join(target, 'keep.txt'), 'x', 'utf8');
 
-    const container = createContainer({
+    const container = await createContainer({
       templatesRoot,
       logger: {
         info() {},
@@ -85,6 +86,7 @@ describe('InitProject', () => {
         error() {},
         success() {},
       },
+      disableDefaultLocalDiscovery: true,
     });
 
     await expect(

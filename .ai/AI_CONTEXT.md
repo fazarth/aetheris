@@ -98,7 +98,8 @@ examples/
 - [x] Documentation spine (`.ai`, `docs`, ADR, prompts)
 - [x] CLI bootstrap (`--help`, `--version`)
 - [x] `aetheris init <name>` with default TypeScript template
-- [ ] Plugin discovery (M2)
+- [x] Plugin discovery + `plugins list` (M2; local `plugin.json`, built-in `core`)
+- [ ] Plugin-contributed template packs in generator (follow-up)
 - [ ] Multiple template packs
 - [ ] Interactive prompts / config file
 

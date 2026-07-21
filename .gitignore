@@ -43,9 +43,9 @@ tmp/
 # Generated sample projects (local experiments)
 /demo/
 /sandbox/
-.tmp/
 
-
+# Local runtime plugin installs (examples stay under examples/plugins)
+.aetheris/
 # Hermes local plans (keep plans if desired — uncomment to ignore)
 # .hermes/
 

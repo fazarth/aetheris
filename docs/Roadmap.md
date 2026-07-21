@@ -27,12 +27,14 @@
 
 ### M2 — Plugin Seam
 
-**Status:** Planned  
+**Status:** Done  
 
-- [ ] Plugin interface + local discovery  
-- [ ] Built-in plugin registration path  
-- [ ] `aetheris plugins list`  
-- [ ] Docs + tests for plugin loading  
+- [x] Plugin interface + local discovery (`plugin.json`)  
+- [x] Built-in plugin registration path (`core`)  
+- [x] `aetheris plugins list`  
+- [x] Docs + tests for plugin loading  
+
+**M2 note:** discovery + list only. Local plugins do not yet inject template packs into `init` (follow-up).
 
 ## Version 0.2.x — Generator Depth (planned)
 
@@ -40,10 +42,11 @@
 - Dry-run mode  
 - Config file for defaults  
 - Richer generated Architecture/ADR stubs  
+- Plugin-contributed template roots wired into `ITemplateRepository`  
 
 ## Version 0.3.x — Extensibility (planned)
 
-- Hook system maturity  
+- Hook system maturity (`beforeGenerate` / `afterGenerate`)  
 - Third-party template layout specification  
 - Integrity checks for external packs  
 

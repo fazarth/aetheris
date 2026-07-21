@@ -31,3 +31,20 @@ export class TemplateNotFoundError extends AetherisError {
     this.name = 'TemplateNotFoundError';
   }
 }
+
+export class PluginLoadError extends AetherisError {
+  constructor(message: string) {
+    super('PLUGIN_LOAD_ERROR', message);
+    this.name = 'PluginLoadError';
+  }
+}
+
+export class DuplicatePluginError extends AetherisError {
+  constructor(pluginId: string) {
+    super(
+      'DUPLICATE_PLUGIN',
+      `Plugin already registered: ${pluginId}`,
+    );
+    this.name = 'DuplicatePluginError';
+  }
+}

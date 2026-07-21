@@ -1,3 +1,4 @@
+import type { PluginDescriptor } from '../domain/plugin.js';
 import type { GenerateResult, TemplateManifest } from '../domain/types.js';
 
 export interface IFileSystem {
@@ -28,6 +29,16 @@ export interface ILogger {
   warn(message: string): void;
   error(message: string): void;
   success(message: string): void;
+}
+
+export interface IPluginRegistry {
+  register(plugin: PluginDescriptor): void;
+  list(): readonly PluginDescriptor[];
+  get(id: string): PluginDescriptor | undefined;
+}
+
+export interface IPluginDiscovery {
+  discover(): Promise<readonly PluginDescriptor[]>;
 }
 
 export type { GenerateResult };

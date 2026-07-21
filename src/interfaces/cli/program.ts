@@ -53,15 +53,53 @@ export function buildProgram(container: ApplicationContainer): Command {
         container.logger.info('  cat .ai/AI_CONTEXT.md');
         container.logger.info('');
       } catch (error) {
-        if (error instanceof AetherisError) {
-          container.logger.error(`Error [${error.code}]: ${error.message}`);
-        } else {
-          const message = error instanceof Error ? error.message : String(error);
-          container.logger.error(`Error: ${message}`);
+        reportError(error, container);
+      }
+    });
+
+  const plugins = program
+    .command('plugins')
+    .description('Inspect loaded Aetheris plugins');
+
+  plugins
+    .command('list')
+    .description('List built-in and locally discovered plugins')
+    .action(() => {
+      try {
+        const items = container.listPlugins.execute();
+        if (items.length === 0) {
+          container.logger.info('No plugins loaded.');
+          return;
         }
-        process.exitCode = 1;
+
+        container.logger.info('Loaded plugins:');
+        container.logger.info('');
+        for (const plugin of items) {
+          const templates =
+            plugin.templates.length > 0
+              ? plugin.templates.join(', ')
+              : '(none)';
+          container.logger.info(
+            `  ${plugin.id}@${plugin.version}  [${plugin.source}]  ${plugin.name}`,
+          );
+          container.logger.info(`    ${plugin.description}`);
+          container.logger.info(`    templates: ${templates}`);
+          container.logger.info('');
+        }
+      } catch (error) {
+        reportError(error, container);
       }
     });
 
   return program;
+}
+
+function reportError(error: unknown, container: ApplicationContainer): void {
+  if (error instanceof AetherisError) {
+    container.logger.error(`Error [${error.code}]: ${error.message}`);
+  } else {
+    const message = error instanceof Error ? error.message : String(error);
+    container.logger.error(`Error: ${message}`);
+  }
+  process.exitCode = 1;
 }

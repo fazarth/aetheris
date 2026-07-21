@@ -1,18 +1,21 @@
 /**
- * Plugin seam (M2).
- * Built-in registration will load template packs and optional commands.
- * Do not implement discovery until M2 without updating Roadmap + ADR.
+ * Plugin surface for M2+.
+ * Runtime registration uses PluginDescriptor + IPluginRegistry.
+ * Future: command providers and generate hooks without changing core use cases.
  */
-export interface AetherisPlugin {
+export type { PluginDescriptor, PluginSource } from '../domain/plugin.js';
+export { createCorePlugin } from './core-plugin.js';
+
+export interface GenerateHookContext {
+  readonly projectName: string;
+  readonly targetDirectory: string;
+  readonly templateId: string;
+}
+
+export interface AetherisPluginModule {
   readonly id: string;
   readonly name: string;
   readonly version: string;
+  beforeGenerate?(ctx: GenerateHookContext): Promise<void> | void;
+  afterGenerate?(ctx: GenerateHookContext): Promise<void> | void;
 }
-
-export const builtInPlugins: readonly AetherisPlugin[] = [
-  {
-    id: 'core',
-    name: 'Aetheris Core',
-    version: '0.1.0',
-  },
-];
