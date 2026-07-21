@@ -8,15 +8,18 @@
 | 0.2.0 | Generator depth (templates, dry-run, config) | Done |
 | 0.3.0 | Safe extensibility (hooks, layout, integrity) | Done |
 | 0.3.1 | DX polish (doctor, validate, path diff) | Done |
-| **0.4.0** | **Release polish (content diff, hash tool, packaging)** | **Done** |
+| 0.4.0 | Release polish (content diff, hash tool, packaging) | Done |
+| **0.4.1** | **Hardening & truth (CA purity, integrity policy, docs)** | **Done** |
 
-### 0.4.0 checklist
+### 0.4.1 checklist
 
-- [x] Content-level `init --diff` (create / change / same)  
-- [x] Shared project planner (DRY)  
-- [x] `plugins hash` integrity map generator  
-- [x] CHANGELOG + npm package files polish  
-- [x] Tests + doctor smoke  
+- [x] Hash/walk moved to infrastructure (`ITreeHasher`); application ports-only  
+- [x] Integrity policy: never include `plugin.json` in maps  
+- [x] Doc truth pass (Product-Scope, Architecture, AI rules/context)  
+- [x] Single version source: `package.json`  
+- [x] Negative security regression tests  
+- [x] Dead port surface removed (`IClock` / unused buffer API)  
+- [x] CHANGELOG  
 
 ## Explicitly not scheduled
 
@@ -25,8 +28,9 @@ Cloud · Auth · Database product · Dashboard · Billing · AI Chat · Microser
 ## Future candidates
 
 - Remote packs with signed manifests  
-- Unified interactive wizard (still non-secret fields only)  
+- Unified interactive wizard (non-secret fields only)  
 - Additional safe declarative hook actions  
+- CLI module split / `--diff` exit-code contract  
 
 ## Change process
 

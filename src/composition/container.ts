@@ -28,6 +28,7 @@ import { FileTemplateRepository } from '../infrastructure/file-template-reposito
 import { HandlebarsTemplateEngine } from '../infrastructure/handlebars-template-engine.js';
 import { InMemoryPluginRegistry } from '../infrastructure/in-memory-plugin-registry.js';
 import { LocalPluginDiscovery } from '../infrastructure/local-plugin-discovery.js';
+import { NodeTreeHasher } from '../infrastructure/node-tree-hasher.js';
 import { NodeFileSystem } from '../infrastructure/node-file-system.js';
 import { createCorePlugin } from '../plugins/core-plugin.js';
 
@@ -170,7 +171,7 @@ export async function createContainer(
       packageTemplatesRoot,
     }),
     validatePlugins: new ValidatePlugins(registry),
-    hashPluginIntegrity: new HashPluginIntegrity(fs),
+    hashPluginIntegrity: new HashPluginIntegrity(fs, new NodeTreeHasher()),
   };
 }
 

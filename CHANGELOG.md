@@ -2,6 +2,20 @@
 
 All notable changes to Aetheris are documented here.
 
+## 0.4.1 — Hardening & truth
+
+### Fixed / hardened
+- Application layer purity: tree hashing via `ITreeHasher` / `NodeTreeHasher` (no Node imports in application)
+- Integrity policy: `plugin.json` forbidden in integrity maps; discovery rejects self-hash
+- Single version source: CLI/doctor read `package.json` via `getAetherisVersion()`
+- Removed unused `IFileSystem.readFileBuffer` / dead `IClock` docs surface
+- Documentation truth pass (Product-Scope, Architecture, AI rules/context)
+- Security regression tests (integrity traversal, plugin.json ban, template path traversal)
+
+### Docs
+- ADR-0008 hardening purity & integrity policy
+- PLUGIN_LAYOUT integrity examples corrected
+
 ## 0.4.0 — Release polish
 
 ### Added

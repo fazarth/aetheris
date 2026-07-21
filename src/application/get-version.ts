@@ -1,7 +1,7 @@
-import { AETHERIS_VERSION } from '../version.js';
+import { getAetherisVersion } from '../version.js';
 
 export class GetVersion {
   execute(): string {
-    return AETHERIS_VERSION;
+    return getAetherisVersion();
   }
 }

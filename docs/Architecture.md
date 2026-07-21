@@ -68,35 +68,37 @@ composition → everything (wiring only)
 
 | Port | Responsibility |
 |------|----------------|
-| `IFileSystem` | exists, ensureDir, writeFile, readDir, isEmptyDirectory |
+| `IFileSystem` | exists, ensureDir, writeFile, readFile, path helpers |
+| `ITreeHasher` | hashTree(root, exclude?) → sha256 map (infra crypto/fs) |
 | `ITemplateEngine` | render(string, vars) → string |
 | `ITemplateRepository` | getManifest, listFiles, readTemplateFile, listTemplateIds, listSummaries |
 | `ILogger` | info, warn, error, success |
 | `IPluginRegistry` | register / list / get plugin descriptors |
 | `IPluginDiscovery` | discover plugin descriptors from a source |
 | `IConfigLoader` | load optional `aetheris.config.json` defaults |
-| `IClock` | now() (optional; testability) |
+| `IHookRunner` | run declarative allowlisted hooks for a template |
 
 ## Plugin model
 
-### Shipped (through v0.3)
+### Shipped (through v0.4.x)
 
 - **Built-in:** `core` plugin (declares `default-ts-app`, `ts-lib`, `ts-cli`)  
 - **Local discovery:** `AETHERIS_PLUGINS_DIR` or `./.aetheris/plugins/<name>/plugin.json`  
-- **CLI:** `plugins list`, `templates list`, `init --dry-run`, config defaults  
+- **CLI:** `plugins list|validate|hash`, `templates list`, `init --dry-run|--diff`, `doctor`, config defaults  
 - **Policy:** package templates win on id collision  
 - **Composite repository:** package root first, then each local plugin's `templates/` root  
 - **Hooks:** declarative allowlisted actions only (`log`) — **no dynamic JS plugins**  
-- **Integrity:** optional per-file sha256 in plugin manifest; generate with `plugins hash`  
+- **Integrity:** optional per-file sha256; **must not include `plugin.json`**; generate via `plugins hash` / `ITreeHasher`  
 - **Diff:** content-aware plan via shared `ProjectPlanner`  
 - **Layout spec:** `docs/PLUGIN_LAYOUT.md`  
-- **DX:** `doctor`, `plugins validate` 
+- **Version:** single source `package.json` via `getAetherisVersion()`  
 
 ### Explicitly rejected / deferred
 
 - Dynamic import / eval of plugin JavaScript (**rejected** for security)  
 - Remote template download (deferred until signed integrity)  
-- Additional arbitrary CLI commands from plugins (deferred) 
+- Additional arbitrary CLI commands from plugins (deferred)  
+- Shell plugin hooks (**rejected**)  
 
 ## Generation pipeline
 
@@ -140,14 +142,17 @@ Use typed application errors (e.g. `ValidationError`, `TargetExistsError`, `Temp
 | [0005](./ADR/0005-plugin-provider-model.md) | Provider + plugin |
 | [0006](./ADR/0006-config-and-dry-run.md) | Config defaults + dry-run |
 | [0007](./ADR/0007-declarative-hooks-and-integrity.md) | Declarative hooks + integrity |
+| [0008](./ADR/0008-hardening-purity-and-integrity-policy.md) | App purity + integrity exclude policy |
 
 ## Future considerations
 
-- Interactive prompts for missing non-secret fields  
 - Remote packs only with signed manifests  
 - Monorepo multi-package split if publish surface grows  
-- Diff mode for generators  
+- Unified interactive wizard (non-secret fields)  
+- Additional safe declarative hook actions  
+- CLI adapter module split / automation exit codes for `--diff`  
 
 ## Non-negotiable
 
 Do **not** rename layers or invent a parallel architecture without a new ADR and explicit approval.
+**Domain and application must not import Node platform APIs** — only infrastructure and composition may.

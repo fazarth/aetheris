@@ -14,6 +14,7 @@ v0.3 needs extensibility (hooks, third-party layout, integrity) without opening 
 2. **No dynamic `import()` / eval of plugin code.**  
 3. Publish a normative **plugin layout specification** (`docs/PLUGIN_LAYOUT.md`).  
 4. Support optional **sha256 integrity** maps for local plugin files; mismatch fails discovery.  
+   **Amended (v0.4.1 / ADR-0008):** maps **must not include `plugin.json`**.  
 5. Interactive prompts (if any) use Node stdlib readline, optional, skippable with `--yes`, and never for secrets.
 
 ## Consequences

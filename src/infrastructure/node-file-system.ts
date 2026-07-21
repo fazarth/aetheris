@@ -36,11 +36,6 @@ export class NodeFileSystem implements IFileSystem {
     return fs.readFile(target, 'utf8');
   }
 
-  async readFileBuffer(target: string): Promise<Uint8Array> {
-    const buf = await fs.readFile(target);
-    return new Uint8Array(buf);
-  }
-
   join(...parts: string[]): string {
     return path.join(...parts);
   }

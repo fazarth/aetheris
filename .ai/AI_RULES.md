@@ -75,6 +75,8 @@ New runtime dependency requires:
 ## Security baseline
 
 - No secrets in repo  
-- No execution of untrusted remote templates in v0.1  
-- Validate project names / paths (no path traversal)  
+- No execution of untrusted remote templates (remote packs not supported)  
+- No dynamic import / eval / shell hooks from plugins  
+- Validate project names / plugin ids / template relative paths (no path traversal)  
+- Plugin integrity maps must not include `plugin.json`  
 - See `docs/Security.md`  

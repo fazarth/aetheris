@@ -1,33 +1,31 @@
 # Product Scope — Aetheris
 
-## In scope (shipped through v0.2)
+## In scope (shipped through v0.4.x)
 
 - CLI application (`aetheris`) on Node.js + TypeScript (ESM)  
 - Project generation via Handlebars templates  
 - Package templates: `default-ts-app`, `ts-lib`, `ts-cli`  
 - Documentation and AI context spine (`.ai/`, `docs/`, `prompts/`)  
 - Clean Architecture layout inside the CLI itself  
-- Providers: FS, templates, logging, config, plugin registry/discovery  
+- Providers: FS, templates, logging, config, plugin registry/discovery, tree hasher  
 - Local plugin discovery (`plugin.json`) + composite template roots  
-- `plugins list`, `templates list`  
+- `plugins list`, `plugins validate`, `plugins hash`  
+- `templates list`  
 - Config defaults (`aetheris.config.json`)  
-- Dry-run mode (`init --dry-run`)  
-- Tests for domain rules, plugins, templates, init integration  
+- Dry-run (`init --dry-run`) and content-aware plan (`init --diff`)  
+- Declarative generate hooks (allowlist `log` only)  
+- Optional local integrity (sha256; **not** `plugin.json` self-hash)  
+- Optional interactive description prompt (`--yes` to skip)  
+- `aetheris doctor`  
+- Tests for domain, plugins, templates, init, security regressions  
 - Local-first operation (no network required for core generate)
-
-## In scope (v0.3 extensibility)
-
-- Declarative generate hooks (`beforeGenerate` / `afterGenerate`) via allowlisted catalog  
-- Third-party / local plugin **layout specification** + validation  
-- Integrity checks for local plugin packs (hashes)  
-- Optional interactive prompts for missing non-secret fields  
 
 ## Explicitly deferred / not scheduled
 
 | Area | Status |
 |------|--------|
-| `doctor` command | Deferred (nice-to-have) |
 | Dynamic JS plugin modules | **Rejected for security** (declarative only) |
+| Shell plugin hooks | **Rejected for security** |
 | Remote template download | Deferred until signed integrity model |
 | Cloud hosting / SaaS | Out of product scope |
 | Authentication / SSO | Out of product scope |
@@ -46,7 +44,7 @@
 ## Primary user journey
 
 ```
-Install Aetheris → aetheris templates list → aetheris init my-app
+Install Aetheris → aetheris doctor → aetheris templates list → aetheris init my-app --yes
   → open my-app → read .ai/ + docs/ → develop with AI safely
 ```
 

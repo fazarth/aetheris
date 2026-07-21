@@ -5,10 +5,10 @@
 | Field | Value |
 |-------|--------|
 | Name | Aetheris |
-| Version | 0.4.0 |
+| Version | 0.4.1 (from package.json) |
 | Type | AI Software Engineering Framework (CLI generator) |
-| Phase | Release polish |
-| Milestone | v0.4.0 |
+| Phase | Hardening & truth |
+| Milestone | v0.4.1 |
 | Architecture | Modular Monolith |
 | Backend runtime | Node.js + TypeScript (ESM) |
 | CLI | Commander |
@@ -71,6 +71,8 @@ Build an extensible CLI framework capable of generating enterprise-grade softwar
 - Billing
 - AI Chat
 - Microservices
+- Dynamic JS / shell plugins
+- Remote unsigned packs
 
 ## Source layout
 
@@ -96,26 +98,16 @@ examples/
 ## Current capabilities (track as shipped)
 
 - [x] Documentation spine (`.ai`, `docs`, ADR, prompts)
-- [x] CLI bootstrap (`--help`, `--version`)
-- [x] `aetheris init <name>` with default TypeScript template
-- [x] Plugin discovery + `plugins list` (M2; local `plugin.json`, built-in `core`)
-- [x] Plugin-contributed template packs in generator (`templates/` under plugin root)
-- [x] `aetheris templates list`
-- [x] Package templates: `default-ts-app`, `ts-lib`, `ts-cli`
-- [x] Config defaults: `aetheris.config.json`
-- [x] Dry-run: `init --dry-run`
-- [x] Richer generated ADR stubs on default / lib / cli packs
-- [x] Declarative generate hooks (allowlist `log` only)
-- [x] Plugin layout specification (`docs/PLUGIN_LAYOUT.md`)
-- [x] Optional local plugin integrity (sha256)
-- [x] Optional interactive description prompt (`--yes` skips)
-- [x] `aetheris doctor`
-- [x] `aetheris plugins validate`
-- [x] `init --diff` content-aware plan (create/change/same)
-- [x] `plugins hash` integrity map helper
-- [x] CHANGELOG + package prepack gate
+- [x] CLI bootstrap (`--help`, `--version` from package.json)
+- [x] `aetheris init` + package templates `default-ts-app`, `ts-lib`, `ts-cli`
+- [x] Plugin discovery, composite templates, declarative hooks (`log`)
+- [x] Integrity (sha256, exclude `plugin.json`) + `plugins hash`
+- [x] Config, dry-run, content-aware `--diff`
+- [x] `doctor`, `plugins validate`
+- [x] Application layer free of Node platform imports (v0.4.1)
 - [ ] Remote signed packs (future)
 
 ## Notes for assistants
 
 You are not a code generator. Act as Principal Architect + Senior engineers + Security + Reviewer. Design first; implement only when architecture is clear and approved.
+**Domain and application must not import `node:*` APIs.**

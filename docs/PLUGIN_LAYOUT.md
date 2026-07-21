@@ -75,8 +75,8 @@ Hooks bound to a plugin run only when the selected template id is declared in th
   "integrity": {
     "algorithm": "sha256",
     "files": {
-      "plugin.json": "<hex>",
-      "templates/hello-lib/template.json": "<hex>"
+      "templates/hello-lib/template.json": "<hex>",
+      "templates/hello-lib/README.md.hbs": "<hex>"
     }
   }
 }
@@ -84,8 +84,10 @@ Hooks bound to a plugin run only when the selected template id is declared in th
 
 - Algorithm: only `sha256` supported  
 - Paths: relative to plugin root; must not contain `..`  
+- **`plugin.json` must not appear in `files`** (self-referential; rejected at discovery)  
 - On mismatch or missing file: plugin **fails to load** (`PLUGIN_LOAD_ERROR`)  
-- If `integrity` omitted: plugin loads without hash verification (user trust)
+- If `integrity` omitted: plugin loads without hash verification (user trust)  
+- Generate with `aetheris plugins hash` (excludes `plugin.json` automatically)  
 
 ## Template pack (`template.json`)
 

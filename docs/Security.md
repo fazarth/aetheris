@@ -26,7 +26,8 @@ Aetheris is a **local CLI** that writes files from **local** package and plugin 
 - Local plugins are **metadata + static template files** only  
 - **No dynamic import / eval of plugin JavaScript**  
 - Hooks are **declarative** and only invoke a built-in allowlisted catalog  
-- Optional integrity hashes on plugin packs verified at discovery  
+- Optional integrity hashes on plugin packs verified at discovery (**never hash `plugin.json` itself**)  
+- Application layer has no direct Node FS/crypto imports; hashing via `ITreeHasher`  
 - Handlebars rendering only (`noEscape` for file generation; not a browser XSS surface)
 
 ### Secrets

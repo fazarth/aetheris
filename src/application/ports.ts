@@ -13,11 +13,25 @@ export interface IFileSystem {
   ensureDir(path: string): Promise<void>;
   writeFile(path: string, content: string): Promise<void>;
   readFile(path: string): Promise<string>;
-  readFileBuffer(path: string): Promise<Uint8Array>;
   join(...parts: string[]): string;
   resolve(...parts: string[]): string;
   dirname(path: string): string;
   relative(from: string, to: string): string;
+}
+
+/**
+ * Content-addressed file map under a root (posix relative keys → sha256 hex).
+ * Infrastructure-only implementation (crypto/fs).
+ */
+export interface ITreeHasher {
+  /**
+   * @param root absolute directory
+   * @param excludeRelative paths (posix) to omit, e.g. plugin.json
+   */
+  hashTree(
+    root: string,
+    excludeRelative?: readonly string[],
+  ): Promise<Readonly<Record<string, string>>>;
 }
 
 export interface ITemplateEngine {

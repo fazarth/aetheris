@@ -276,7 +276,13 @@ export class LocalPluginDiscovery implements IPluginDiscovery {
           `Plugin integrity path is unsafe: ${rel}`,
         );
       }
-      files[rel.replace(/\\/g, '/')] = hash.toLowerCase();
+      const normalized = rel.replace(/\\/g, '/');
+      if (normalized === 'plugin.json') {
+        throw new PluginLoadError(
+          `Plugin integrity must not include plugin.json (self-referential). Hash content files only: ${manifestPath}`,
+        );
+      }
+      files[normalized] = hash.toLowerCase();
     }
     return { algorithm: 'sha256', files };
   }

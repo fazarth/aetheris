@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| Version | **0.4.0** |
-| Phase | Release polish (content diff · integrity hash · packaging) |
+| Version | **0.4.1** |
+| Phase | Hardening & truth (CA purity · integrity policy · docs) |
 | Architecture | Modular Monolith · Clean Architecture |
 | Stack | Node.js · TypeScript · Commander · Handlebars |
 | Package manager | pnpm |

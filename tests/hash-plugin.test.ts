@@ -4,6 +4,7 @@ import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { HashPluginIntegrity } from '../src/application/hash-plugin-integrity.js';
 import { NodeFileSystem } from '../src/infrastructure/node-file-system.js';
+import { NodeTreeHasher } from '../src/infrastructure/node-tree-hasher.js';
 import { LocalPluginDiscovery } from '../src/infrastructure/local-plugin-discovery.js';
 
 const tempDirs: string[] = [];
@@ -21,7 +22,7 @@ async function tempDir(): Promise<string> {
 }
 
 describe('HashPluginIntegrity', () => {
-  it('hashes plugin files; discovery accepts template-only integrity map', async () => {
+  it('hashes content files only and discovery accepts the map', async () => {
     const root = await tempDir();
     const pluginDir = path.join(root, 'hashed-plugin');
     const tdir = path.join(pluginDir, 'templates', 't1');
@@ -49,20 +50,14 @@ describe('HashPluginIntegrity', () => {
       'utf8',
     );
 
-    const hasher = new HashPluginIntegrity(new NodeFileSystem());
-    const result = await hasher.execute(pluginDir);
-    expect(result.fileCount).toBeGreaterThanOrEqual(2);
-    expect(result.integrity.files['templates/t1/README.md']).toMatch(
-      /^[a-f0-9]{64}$/,
+    const hasher = new HashPluginIntegrity(
+      new NodeFileSystem(),
+      new NodeTreeHasher(),
     );
+    const result = await hasher.execute(pluginDir);
+    expect(result.integrity.files['plugin.json']).toBeUndefined();
+    expect(result.fileCount).toBeGreaterThanOrEqual(2);
 
-    // Self-referential plugin.json hashes are awkward; verify non-manifest files.
-    const integrity = {
-      algorithm: 'sha256' as const,
-      files: Object.fromEntries(
-        Object.entries(result.integrity.files).filter(([k]) => k !== 'plugin.json'),
-      ),
-    };
     await writeFile(
       path.join(pluginDir, 'plugin.json'),
       JSON.stringify(
@@ -71,7 +66,7 @@ describe('HashPluginIntegrity', () => {
           name: 'Hashed',
           version: '1.0.0',
           templates: ['t1'],
-          integrity,
+          integrity: result.integrity,
         },
         null,
         2,
