@@ -1,0 +1,55 @@
+# Tech Stack — {{projectName}}
+
+Cross-references: [Architecture.md](./Architecture.md) · [ADR/](./ADR/) · [Environment.md](./Environment.md)
+
+Document **decisions**, not just names. Update this file when the stack changes.
+
+---
+
+## Runtime
+
+| Choice | Why | Alternatives | Migration notes |
+|--------|-----|--------------|-----------------|
+| **TypeScript** (strict) | Safety + AI-friendly contracts | Plain JS | Keep `strict` on |
+| **Node.js ≥ 20** | LTS, ESM, wide hosting | Bun/Deno | Raise engines only with intent |
+| **ESM** | Modern Node default | CJS | Dual-publish only if required |
+
+---
+
+## Application libraries
+
+| Choice | Role | Why chosen | Rejected | Notes |
+|--------|------|------------|----------|-------|
+| *(fill as you add)* | | | | Prefer ports over frameworks in domain |
+
+Starter scaffold ships **minimal** deps. Add libraries deliberately; record each row here.
+
+---
+
+## Tooling
+
+| Choice | Role |
+|--------|------|
+| `tsc` | Build / typecheck |
+| pnpm / npm | Package management (team choice) |
+| *(test runner)* | Add when first tests land; document why |
+
+---
+
+## Version & upgrade policy
+
+- App version independent of generators (`package.json` `version`).  
+- Prefer lockfile commits.  
+- Security patches first; major upgrades need a short risk note in Roadmap or ADR.  
+- Drop EOL runtimes only in intentional majors.
+
+---
+
+## Future migration strategy
+
+When replacing a technology:
+
+1. Hide it behind a port/adapter.  
+2. Dual-run or feature-flag if risk is high.  
+3. Delete the old adapter only after tests cover the new path.  
+4. Record an ADR.

@@ -1,0 +1,109 @@
+# Coding Guidelines — {{projectName}}
+
+Cross-references: [Architecture.md](./Architecture.md) · [Tech-Stack.md](./Tech-Stack.md) · [Security.md](./Security.md) · [Testing-Strategy.md](./Testing-Strategy.md) · `.ai/AI_RULES.md`
+
+---
+
+## Naming
+
+| Kind | Convention |
+|------|------------|
+| Modules / files | `kebab-case.ts` |
+| Classes / types | `PascalCase` |
+| Functions | `camelCase` |
+| Constants | `SCREAMING_SNAKE` or clear `PascalCase` enums |
+| Ports | `I` prefix (`IUserRepository`) |
+| Tests | `*.test.ts` |
+
+Names express **domain meaning**, not transport (`CreateOrder`, not `HandlePost`).
+
+---
+
+## Folder structure (recommended)
+
+```
+src/domain          # pure business rules
+src/application     # use cases + ports
+src/infrastructure  # DB, HTTP clients, FS, frameworks
+src/interfaces      # HTTP/CLI/UI adapters
+src/composition     # dependency wiring
+```
+
+Adapt only with an ADR if the product needs a different shape.
+
+---
+
+## Layering
+
+1. Domain has **no** framework or I/O imports.  
+2. Application depends on **ports**, not concrete drivers.  
+3. Infrastructure implements ports.  
+4. Interfaces are thin.  
+5. Composition roots wire the graph once.
+
+---
+
+## SOLID & Clean Architecture
+
+Apply Single Responsibility, Open/Closed via ports, Liskov-safe adapters, Interface Segregation, Dependency Inversion. Prefer readable modules over clever indirection.
+
+---
+
+## Error handling
+
+- Typed domain/application errors where useful.  
+- Fail fast on invalid input at boundaries.  
+- Map errors to HTTP/CLI codes in adapters only.  
+- Never empty `catch` without log or rethrow.
+
+---
+
+## Logging
+
+- Structured logs when the stack allows.  
+- No secrets, tokens, or passwords.  
+- Prefer correlation ids on request-scoped work.
+
+---
+
+## Dependency injection
+
+- Constructor injection.  
+- No service locator scatter.  
+- Tests substitute fakes at composition or constructor.
+
+---
+
+## Async
+
+- `async`/`await`; avoid floating promises.  
+- Cancel/timeout external I/O when the runtime supports it.  
+- Do not block the event loop with heavy sync work on request path.
+
+---
+
+## Performance
+
+- Measure before optimizing.  
+- Index and paginate data access early if you use a DB.  
+- Cache only with an explicit invalidation story.
+
+---
+
+## Testing
+
+See [Testing-Strategy.md](./Testing-Strategy.md).
+
+---
+
+## Documentation
+
+- Public behavior → README / CHANGELOG.  
+- Decisions → `docs/ADR/`.  
+- AI agents → keep `.ai/` truthful.
+
+---
+
+## Security
+
+See [Security.md](./Security.md). Validate inputs, least privilege, secrets out of git.

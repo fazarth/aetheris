@@ -1,0 +1,67 @@
+# Security — {{projectName}}
+
+Cross-references: [Coding-Guidelines.md](./Coding-Guidelines.md) · [Environment.md](./Environment.md) · [Architecture.md](./Architecture.md)
+
+Early-stage baseline. Expand as the product grows.
+
+---
+
+## Principles
+
+- Secure by default; fail closed.  
+- Least privilege.  
+- Never commit secrets.  
+- Validate at trust boundaries.
+
+---
+
+## Authentication
+
+- Use established libraries; do not invent crypto.  
+- Hash passwords with modern KDFs if using passwords.  
+- Prefer httpOnly Secure cookies or short-lived tokens + rotation.  
+- Never log credentials.
+
+## Authorization
+
+- Enforce on the server/use-case layer.  
+- Default deny.  
+- Document roles when introduced.
+
+## Secrets
+
+- `.env` local only (gitignored).  
+- `.env.example` lists keys without values.  
+- Production: platform secret store / env injection.
+
+## Input validation
+
+- Allowlists for enums/ids.  
+- Parameterized queries only.  
+- Size limits on payloads.
+
+## File upload (when added)
+
+- Type/size allowlist; store outside web root; random names.
+
+## Logging & audit
+
+- Security events without secrets/PII.  
+- Audit admin actions when relevant.
+
+## Dependencies
+
+- Lockfile committed; review audits before release.
+
+## OWASP (web)
+
+Track OWASP Top 10 items as the app becomes network-facing; map each to a control here.
+
+---
+
+## Incident response
+
+1. Reproduce  
+2. Patch  
+3. Regression test  
+4. Notify users if data may be affected  

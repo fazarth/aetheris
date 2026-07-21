@@ -1,0 +1,41 @@
+# Environment — {{projectName}}
+
+Cross-references: [Deployment.md](./Deployment.md) · [Security.md](./Security.md) · [Tech-Stack.md](./Tech-Stack.md)
+
+---
+
+## Required tools
+
+| Tool | Notes |
+|------|--------|
+| Node.js | ≥ 20 recommended |
+| Package manager | pnpm or npm |
+| Git | source control |
+
+---
+
+## Environment variables
+
+| Variable | Required | Purpose |
+|----------|----------|---------|
+| `NODE_ENV` | No | `development` / `production` |
+| *(add rows)* | | Document every secret and non-secret |
+
+Use `.env` locally (never commit). Keep `.env.example` in git with empty/safe placeholders.
+
+---
+
+## Local setup
+
+```bash
+pnpm install   # or npm install
+cp .env.example .env   # when you add one
+pnpm build
+pnpm start
+```
+
+---
+
+## Paths
+
+Document important runtime paths (data dirs, upload dirs) as they appear.

@@ -1,0 +1,49 @@
+# Deployment — {{projectName}}
+
+Cross-references: [Environment.md](./Environment.md) · [Security.md](./Security.md) · [Tech-Stack.md](./Tech-Stack.md)
+
+---
+
+## Artifact
+
+| Artifact | Command |
+|----------|---------|
+| Build output | `pnpm build` → `dist/` |
+| Run | `pnpm start` / `node dist/main.js` |
+
+Adjust when you adopt containers or a host platform.
+
+---
+
+## Environments
+
+| Name | Purpose |
+|------|---------|
+| local | Developer machines |
+| staging | Optional pre-prod |
+| production | Live users |
+
+Promote **the same artifact** across environments when possible; change only config/secrets.
+
+---
+
+## Checklist before production
+
+- [ ] Secrets not in git  
+- [ ] `NODE_ENV=production`  
+- [ ] Health check / smoke request  
+- [ ] Backups (if stateful)  
+- [ ] Dependency audit reviewed  
+- [ ] Rollback path known (previous image/version)  
+
+---
+
+## Rollback
+
+Redeploy previous version; restore data backups if a migration ran.
+
+---
+
+## Out of scope for day one
+
+Complex multi-region topologies. Add only when product metrics demand them.

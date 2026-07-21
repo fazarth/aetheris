@@ -1,0 +1,47 @@
+# Testing Strategy — {{projectName}}
+
+Cross-references: [Coding-Guidelines.md](./Coding-Guidelines.md) · [Architecture.md](./Architecture.md)
+
+---
+
+## Goals
+
+1. Protect domain rules and use cases.  
+2. Keep feedback fast enough for AI-assisted loops.  
+3. Prevent regressions at trust boundaries (HTTP, CLI, jobs).
+
+---
+
+## Layers
+
+| Layer | Intent |
+|-------|--------|
+| Unit (domain) | Pure rules, no I/O |
+| Application | Use cases with fakes/ports |
+| Integration | Real DB/FS/testcontainers as needed |
+| Smoke | Critical path after deploy/build |
+
+Start with unit + a few integration tests; grow with features.
+
+---
+
+## Tooling
+
+Pick one runner and stick to it (Vitest/Jest/etc.). Document the choice in [Tech-Stack.md](./Tech-Stack.md).
+
+---
+
+## What to test when shipping a feature
+
+- Happy path  
+- Invalid input  
+- Authorization failure (when auth exists)  
+- At least one integration test if I/O is non-trivial  
+
+---
+
+## Definition of done
+
+- [ ] Tests green in CI  
+- [ ] New failure mode covered or explicitly waived  
+- [ ] No secrets in fixtures  

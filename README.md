@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| Version | **0.4.2** |
-| Phase | RC remediation (stability contract · CI · pack smoke) |
+| Version | **0.4.3** |
+| Phase | Foundation completion (engineering docs spine) |
 | Architecture | Modular Monolith · Clean Architecture |
 | Stack | Node.js · TypeScript · Commander · Handlebars |
 | Package manager | pnpm |
@@ -98,10 +98,18 @@ Hooks are **declarative only** (`log`). Dynamic plugin JavaScript is not execute
 5. [`docs/EXIT_CODES.md`](docs/EXIT_CODES.md)
 6. [`docs/Vision.md`](docs/Vision.md)
 7. [`docs/Product-Scope.md`](docs/Product-Scope.md)
-8. [`docs/Architecture.md`](docs/Architecture.md)
-9. [`docs/Roadmap.md`](docs/Roadmap.md)
-10. [`docs/ADR/`](docs/ADR/) — architecture decision records
-11. [`docs/RELEASE.md`](docs/RELEASE.md) · [`SECURITY.md`](SECURITY.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md)
+8. [`docs/PRD.md`](docs/PRD.md)
+9. [`docs/Architecture.md`](docs/Architecture.md)
+10. [`docs/Tech-Stack.md`](docs/Tech-Stack.md)
+11. [`docs/Coding-Guidelines.md`](docs/Coding-Guidelines.md)
+12. [`docs/Testing-Strategy.md`](docs/Testing-Strategy.md)
+13. [`docs/Security.md`](docs/Security.md)
+14. [`docs/Deployment.md`](docs/Deployment.md) · [`Environment.md`](docs/Environment.md)
+15. [`docs/Known-Limitations.md`](docs/Known-Limitations.md) · [`Risk-Register.md`](docs/Risk-Register.md) · [`Glossary.md`](docs/Glossary.md)
+16. [`docs/CURRENT_SPRINT.md`](docs/CURRENT_SPRINT.md) · [`CURRENT_MILESTONE.md`](docs/CURRENT_MILESTONE.md)
+17. [`docs/Roadmap.md`](docs/Roadmap.md)
+18. [`docs/ADR/`](docs/ADR/)
+19. [`docs/RELEASE.md`](docs/RELEASE.md) · [`SECURITY.md`](SECURITY.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md)
 
 Prompts for role-based AI sessions live in [`prompts/`](prompts/).
 

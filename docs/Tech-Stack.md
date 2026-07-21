@@ -1,52 +1,77 @@
 # Tech Stack — Aetheris
 
+Cross-references: [Architecture.md](./Architecture.md) · [ADR/0003-typescript-node-cli.md](./ADR/0003-typescript-node-cli.md) · [ADR/0004-handlebars-templates.md](./ADR/0004-handlebars-templates.md) · [Deployment.md](./Deployment.md) · [COMPATIBILITY.md](./COMPATIBILITY.md)
+
+This document records **engineering decisions**, not a shopping list.
+
+---
+
 ## Runtime
 
-| Choice | Version policy | Rationale |
-|--------|----------------|-----------|
-| Node.js | Active LTS | Ubiquitous CLI platform, strong Windows support |
-| TypeScript | 5.x | Type safety, long-term maintainability |
-| Module system | ESM (`"type": "module"`) | Modern Node default direction |
+| Choice | Policy | Why chosen | Alternatives considered | Migration path |
+|--------|--------|------------|-------------------------|----------------|
+| **Node.js** | ≥ 20 (Active LTS preferred) | Universal CLI host, strong Windows support, mature FS/crypto | Go/Rust binaries — faster cold start, weaker TS template ecosystem for this team | Stay on LTS; drop EOL majors in MAJOR bumps only |
+| **TypeScript 5.x** | `strict` | Long-term maintainability, AI-friendly types | Plain JS — faster edit, weaker contracts | Incremental `strict` already on; no Babel |
+| **ESM** | `"type": "module"`, NodeNext | Aligns with modern Node; clean `import.meta.url` | CJS — legacy interop only | Dual publish only if forced by ecosystem (unlikely for CLI) |
 
-## CLI & libraries
+---
 
-| Choice | Role | Rationale |
-|--------|------|-----------|
-| Commander | CLI parsing | Mature, documented, low ceremony |
-| Handlebars | Template rendering | Stable, partials, AI-familiar, no code exec |
-| pnpm | Package manager | Strict, fast, efficient disk use |
+## Product libraries
+
+| Choice | Role | Why | Rejected alternatives | Migration |
+|--------|------|-----|----------------------|-----------|
+| **Commander** | CLI parsing | Mature, low ceremony, good help UX | Custom argv, yargs (heavier) | Adapter stays in `interfaces/cli`; swap parser without domain changes |
+| **Handlebars** | Templates | Logic-less, no arbitrary JS exec, partials | EJS (exec risk), custom replace (too weak) | Keep logic out of templates; engine behind `ITemplateEngine` |
+| **pnpm** | Package manager | Strict, fast, efficient | npm/yarn — fine for consumers; pnpm for repo | Consumers may use any client to install the published package |
+
+---
 
 ## Tooling
 
-| Choice | Role |
-|--------|------|
-| Vitest | Unit + integration tests |
-| tsc | Emit `dist/` for bin entry |
-| Node built-in `node:fs/promises`, `node:path` | Infrastructure FS |
+| Choice | Role | Why |
+|--------|------|-----|
+| **Vitest** | Tests | Fast ESM-native, simple config |
+| **tsc** | Emit `dist/` | No bundler required for CLI |
+| **GitHub Actions** | CI | Node 20/22 × Ubuntu/Windows |
+| **Node crypto/fs** | Integrity hashing | No extra deps; behind `ITreeHasher` |
 
-## Deliberately not chosen (v0.1)
+---
+
+## Deliberately not chosen
 
 | Rejected | Why |
 |----------|-----|
-| NestJS / heavy frameworks | Overkill for CLI generator |
-| Jest | Vitest is faster ESM-native fit |
-| EJS / Pug with complex runtime | Prefer pure logic-less templates |
-| Yarn Berry PnP | pnpm is the default here |
-| Electron / desktop shell | Out of product scope |
-| Cloud SDKs | Out of scope |
+| NestJS / heavy frameworks | Overkill for a CLI generator |
+| Jest | Vitest fits ESM better here |
+| Electron | Out of product scope |
+| Cloud SDKs | Out of product scope |
+| Dynamic plugin loaders | Security (ADR-0007) |
 
-## Repository packaging
+---
 
-- **Single package** `aetheris` for v0.1  
-- Binary entry: `dist/interfaces/cli/main.js` (or `dist/main.js` composition entry)  
-- Templates shipped **inside the package** under `templates/` (copied/read at runtime from package root)
+## Version policy
 
-## Compatibility
+| Component | Policy |
+|-----------|--------|
+| Aetheris package | Semver per [COMPATIBILITY.md](./COMPATIBILITY.md) |
+| Node engines | `>=20`; raise floor only in MAJOR |
+| Dependencies | Prefer patch/minor; review majors; keep runtime surface minimal |
+| Generated projects | Independent versioning (`0.0.1` initial scaffold) |
 
-- Windows 10+ (primary contributor environment)  
-- macOS and Linux  
+---
 
 ## Upgrade policy
 
-- Prefer minor/patch dependency updates that do not break public CLI  
-- Major upgrades require note in Roadmap + risk review  
+1. `pnpm outdated` / Dependabot-style review before minors.  
+2. Run `pnpm test && pnpm build && pnpm pack:smoke` before release.  
+3. Breaking CLI/plugin contract → MAJOR + COMPATIBILITY update.  
+4. Security fixes may ship as PATCH with CHANGELOG.
+
+---
+
+## Packaging layout
+
+- Single package `aetheris` (modular monolith).  
+- Binary: `dist/interfaces/cli/main.js`.  
+- Templates shipped under `templates/` inside the package.  
+- Docs and `.ai/` included for AI-assisted contribution to Aetheris itself.

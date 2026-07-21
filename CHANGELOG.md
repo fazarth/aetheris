@@ -2,44 +2,41 @@
 
 All notable changes to Aetheris are documented here.
 
+## 0.4.3 — Foundation completion (docs)
+
+### Added (documentation only — no product features)
+- Framework docs: Coding-Guidelines, Testing-Strategy, Deployment, Environment
+- Known-Limitations, Risk-Register, Glossary, CURRENT_SPRINT, CURRENT_MILESTONE
+- Expanded Security.md with generated-app baseline (authz, secrets, OWASP-oriented)
+- Tech-Stack.md rewritten as decision record (why / alternatives / migration)
+- `default-ts-app` template foundation pack: PRD, Tech-Stack, Coding-Guidelines, Security, Testing-Strategy, Deployment, Environment, Known-Limitations, Risk-Register, Glossary, CURRENT_*, CONTRIBUTING, AI_CHECKLIST, AI_REVIEW
+
+### Notes
+- Architecture and CLI feature surface unchanged
+- Generated projects receive a complete engineering spine suitable for long-lived AI-assisted work
+
 ## 0.4.2 — RC remediation (stability)
 
-### Added (release quality only — no product features)
-- `docs/COMPATIBILITY.md` — public 1.0 supported surface + semver policy
-- `docs/EXIT_CODES.md` — automation exit codes
-- `docs/RELEASE.md` — release checklist including pack smoke
-- `SECURITY.md`, `CONTRIBUTING.md`
-- GitHub Actions CI (Node 20/22, ubuntu + windows): test + build + CLI smoke
-- `scripts/pack-smoke.sh` / `pnpm pack:smoke` — pack → clean install → version/doctor/init dry-run
-- CLI smoke tests (`tests/cli-smoke.test.ts`) against `dist` binary
-
-### Fixed
-- Generated project initial `version` is `0.0.1` (scaffold version, not Aetheris CLI version)
-
-### Packaging
-- `package.json`: `author`, `repository`, `bugs`, `homepage`
-- `files` includes SECURITY, CONTRIBUTING, scripts
+- COMPATIBILITY, EXIT_CODES, RELEASE, SECURITY, CONTRIBUTING
+- CI, pack-smoke, CLI smoke tests, package metadata
+- Scaffold version `0.0.1`
 
 ## 0.4.1 — Hardening & truth
 
-### Fixed / hardened
-- Application layer purity: tree hashing via `ITreeHasher` / `NodeTreeHasher`
-- Integrity policy: `plugin.json` forbidden in integrity maps
-- Single version source: `package.json` via `getAetherisVersion()`
-- Documentation truth pass; ADR-0008; security regression tests
+- ITreeHasher purity, integrity exclude plugin.json, version from package.json
 
 ## 0.4.0 — Release polish
 
-- Content-aware `init --diff`, `ProjectPlanner`, `plugins hash`, CHANGELOG, prepack
+- Content-aware `--diff`, `plugins hash`, ProjectPlanner
 
 ## 0.3.x — Extensibility & DX
 
-- Declarative hooks, PLUGIN_LAYOUT, integrity, doctor, plugins validate
+- Declarative hooks, PLUGIN_LAYOUT, doctor, validate
 
 ## 0.2.0 — Generator depth
 
-- ts-lib/ts-cli, composite templates, dry-run, config
+- ts-lib/ts-cli, dry-run, config
 
 ## 0.1.0 — Foundation
 
-- Docs spine, Clean Architecture CLI, init + default-ts-app
+- Docs spine, Clean Architecture CLI, init

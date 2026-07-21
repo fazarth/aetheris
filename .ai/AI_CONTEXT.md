@@ -5,70 +5,51 @@
 | Field | Value |
 |-------|--------|
 | Name | Aetheris |
-| Version | 0.4.2 (from package.json) |
+| Version | 0.4.3 (from package.json) |
 | Type | AI Software Engineering Framework (CLI generator) |
-| Phase | RC remediation → 1.0 readiness |
-| Milestone | v0.4.2 / RC |
+| Phase | Foundation completion → 1.0 dogfood |
+| Milestone | v0.4.3 |
 | Architecture | Modular Monolith |
 | Backend runtime | Node.js + TypeScript (ESM) |
 | CLI | Commander |
 | Templates | Handlebars |
 | Package manager | pnpm |
 | Tests | Vitest |
-| Binary / package | `aetheris` (CLI-only; no library API promise) |
+| Binary | `aetheris` (CLI-only) |
 
 ## Goal
 
-Build an extensible CLI framework capable of generating enterprise-grade software foundations optimized for AI-assisted development.
+Generate production-ready software **foundations** so developers and AI assistants work consistently for years.
 
 ## Public contract
 
-See `docs/COMPATIBILITY.md` and `docs/EXIT_CODES.md` before changing CLI, config, templates, or plugins.
+`docs/COMPATIBILITY.md` · `docs/EXIT_CODES.md`
 
-## Principles (always)
+## Engineering docs spine
 
-1. SOLID  
-2. Clean Architecture  
-3. Modular Monolith  
-4. Provider Pattern  
-5. Plugin Architecture  
-6. Dependency Injection  
-7. Convention over Configuration  
-8. Everything is extensible  
-9. Everything is documented  
-10. Every decision has an ADR  
+Product: Vision, Product-Scope, PRD  
+Architecture: Architecture, ADR/*, Tech-Stack, Coding-Guidelines  
+Quality: Testing-Strategy, Security, Known-Limitations, Risk-Register  
+Ops: Deployment, Environment, RELEASE  
+Meta: Glossary, CURRENT_SPRINT, CURRENT_MILESTONE, Roadmap  
+AI: `.ai/*`
+
+## Principles
+
+SOLID · Clean Architecture · Modular Monolith · Provider/Plugin · DI · Convention over Configuration · Documented · ADR for decisions
 
 ## Out of scope
 
-- Cloud, Authentication, Database, Dashboard, Billing, AI Chat, Microservices  
-- Dynamic JS / shell plugins  
-- Remote unsigned packs  
+Cloud · Auth product · DB product · Dashboard · Billing · AI Chat · Microservices · Dynamic JS/shell plugins · Remote unsigned packs
 
-## Source layout
+## Capabilities
 
-```
-src/domain · application · infrastructure · interfaces/cli · plugins · composition
-templates/ · tests/ · examples/ · docs/ · .ai/
-```
+- [x] CLI + templates + safe plugins + doctor/diff/hash  
+- [x] Stability contract + CI + pack smoke  
+- [x] Full engineering foundation docs (framework)  
+- [x] Expanded `default-ts-app` foundation documentation pack  
+- [ ] Tag v1.0.0 after dogfood  
 
-## Priority for any AI session
+## Assistant rules
 
-1. `.ai/`  
-2. `docs/` (especially COMPATIBILITY)  
-3. `README.md`  
-4. Then code  
-
-## Capabilities (shipped)
-
-- [x] Docs spine + ADRs + COMPATIBILITY / EXIT_CODES / RELEASE  
-- [x] CLI: init, doctor, templates list, plugins list/validate/hash  
-- [x] Dry-run, content-aware --diff, config file, --yes  
-- [x] Safe plugins (declarative log hooks, integrity exclude plugin.json)  
-- [x] Application free of Node platform imports  
-- [x] CI + CLI smoke tests + pack smoke script  
-- [ ] Tag v1.0.0 after dogfood (maintainer)
-
-## Notes for assistants
-
-Design first. **Domain and application must not import `node:*` APIs.**  
-Do not expand 1.0 surface without updating COMPATIBILITY.md.
+Design first. Domain/application must not import `node:*`. Do not expand 1.0 surface without COMPATIBILITY update.

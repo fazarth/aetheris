@@ -5,29 +5,30 @@
 | Version | Theme | Status |
 |---------|--------|--------|
 | 0.1.0–0.4.1 | Foundation → hardening | Done |
-| **0.4.2** | **RC remediation (stability contract, CI, pack smoke)** | **Done** |
-| **1.0.0** | **Stable CLI surface** | **Ready after RC dogfood** |
+| 0.4.2 | RC remediation (stability contract, CI, pack smoke) | Done |
+| **0.4.3** | **Foundation completion docs (framework + default-ts-app)** | **Done** |
+| **1.0.0** | **Stable CLI surface** | **Ready after dogfood** |
 
 ## v1.0 exit criteria (stability only)
 
-- [x] Public supported surface documented (`docs/COMPATIBILITY.md`)  
-- [x] Exit codes documented (`docs/EXIT_CODES.md`)  
-- [x] Pack → clean install smoke (`scripts/pack-smoke.sh` / `pnpm pack:smoke`)  
-- [x] CI: test + build (Node 20/22)  
-- [x] CLI smoke tests against `dist`  
-- [x] OSS metadata: repository, bugs, homepage, SECURITY, CONTRIBUTING, RELEASE  
-- [x] Feature freeze for 1.0 line (no new product features in RC)  
-- [ ] Tag `v1.0.0` after short dogfood (maintainer action)
+- [x] Public supported surface (`docs/COMPATIBILITY.md`)  
+- [x] Exit codes (`docs/EXIT_CODES.md`)  
+- [x] Pack smoke (`pnpm pack:smoke`)  
+- [x] CI + CLI smoke  
+- [x] OSS metadata + SECURITY/CONTRIBUTING/RELEASE  
+- [x] Engineering foundation docs (coding, testing, deploy, env, risks, glossary, …)  
+- [x] Generated `default-ts-app` foundation pack expanded  
+- [ ] Tag `v1.0.0` after short dogfood (maintainer)
 
 ## Explicitly not scheduled for 1.0
 
-Cloud · Auth · Database · Dashboard · Billing · AI Chat · Microservices · Remote unsigned packs · Shell / dynamic JS plugins · New templates/hooks  
+Cloud · Auth · Database product · Dashboard · Billing · AI Chat · Microservices · Remote unsigned packs · Shell/dynamic JS plugins · New CLI product features  
 
 ## Future candidates (post-1.0)
 
 - Remote packs with signed manifests  
-- `--diff` automation exit code for “would change”  
-- CLI module split for maintainability  
+- `--diff` exit code for “would change”  
+- CLI module split  
 
 ## Change process
 
