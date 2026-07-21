@@ -1,0 +1,88 @@
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { afterEach, describe, expect, it } from 'vitest';
+import { createContainer } from '../src/composition/container.js';
+
+const repoRoot = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '..',
+);
+const templatesRoot = path.join(repoRoot, 'templates');
+
+const tempDirs: string[] = [];
+
+afterEach(async () => {
+  await Promise.all(
+    tempDirs.splice(0).map((dir) => rm(dir, { recursive: true, force: true })),
+  );
+});
+
+async function tempDir(): Promise<string> {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'aetheris-dx-'));
+  tempDirs.push(dir);
+  return dir;
+}
+
+const silent = {
+  info() {},
+  warn() {},
+  error() {},
+  success() {},
+};
+
+describe('DX polish (doctor / validate / diff)', () => {
+  it('doctor reports ok for healthy install', async () => {
+    const container = await createContainer({
+      templatesRoot,
+      logger: silent,
+      disableDefaultLocalDiscovery: true,
+      cwd: await tempDir(),
+    });
+
+    const report = await container.runDoctor.execute();
+    expect(report.ok).toBe(true);
+    expect(report.checks.some((c) => c.id === 'templates-available' && c.status === 'ok')).toBe(
+      true,
+    );
+    expect(report.checks.some((c) => c.id === 'node-version')).toBe(true);
+  });
+
+  it('validate plugins passes for built-in core', async () => {
+    const container = await createContainer({
+      templatesRoot,
+      logger: silent,
+      disableDefaultLocalDiscovery: true,
+    });
+    const report = container.validatePlugins.execute();
+    expect(report.ok).toBe(true);
+    expect(report.plugins.some((p) => p.id === 'core')).toBe(true);
+  });
+
+  it('planProject marks create vs overwrite', async () => {
+    const parent = await tempDir();
+    const target = path.join(parent, 'plan-app');
+    await mkdir(target, { recursive: true });
+    await writeFile(path.join(target, 'README.md'), 'old', 'utf8');
+
+    const container = await createContainer({
+      templatesRoot,
+      logger: silent,
+      disableDefaultLocalDiscovery: true,
+    });
+
+    const plan = await container.planProject.execute({
+      projectName: 'plan-app',
+      targetDirectory: target,
+      templateId: 'default-ts-app',
+      force: true,
+    });
+
+    expect(plan.dryRun).toBe(true);
+    const readme = plan.files.find((f) => f.path === 'README.md');
+    expect(readme?.status).toBe('overwrite');
+    const main = plan.files.find((f) => f.path === 'src/main.ts');
+    expect(main?.status).toBe('create');
+  });
+});

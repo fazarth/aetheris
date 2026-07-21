@@ -125,9 +125,11 @@ export class InitProject {
     }
 
     if (dryRun) {
-      this.deps.logger.success(
-        `Dry run: would create ${projectName.value} (${writtenFiles.length} files) from template ${manifest.id}`,
-      );
+      if (!request.quiet) {
+        this.deps.logger.success(
+          `Dry run: would create ${projectName.value} (${writtenFiles.length} files) from template ${manifest.id}`,
+        );
+      }
     } else {
       this.deps.logger.success(
         `Created ${projectName.value} (${writtenFiles.length} files) from template ${manifest.id}`,

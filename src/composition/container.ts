@@ -7,6 +7,9 @@ import { InitProject } from '../application/init-project.js';
 import { ListPlugins } from '../application/list-plugins.js';
 import { ListTemplates } from '../application/list-templates.js';
 import { LoadPlugins } from '../application/load-plugins.js';
+import { PlanProject } from '../application/plan-project.js';
+import { RunDoctor } from '../application/run-doctor.js';
+import { ValidatePlugins } from '../application/validate-plugins.js';
 import type {
   AetherisConfig,
   IFileSystem,
@@ -35,10 +38,16 @@ export interface ApplicationContainer {
   readonly plugins: IPluginRegistry;
   readonly config: AetherisConfig;
   readonly hooks: IHookRunner;
+  readonly cwd: string;
+  readonly pluginsRoot: string;
+  readonly packageTemplatesRoot: string;
   readonly initProject: InitProject;
+  readonly planProject: PlanProject;
   readonly getVersion: GetVersion;
   readonly listPlugins: ListPlugins;
   readonly listTemplates: ListTemplates;
+  readonly runDoctor: RunDoctor;
+  readonly validatePlugins: ValidatePlugins;
 }
 
 export interface CreateContainerOptions {
@@ -91,14 +100,14 @@ export async function createContainer(
   const cwd = options.cwd ?? process.cwd();
   const packageTemplatesRoot =
     options.templatesRoot ?? FileTemplateRepository.defaultRoot();
+  const pluginsRoot =
+    options.pluginsRoot ?? resolveDefaultPluginsRoot(fs, cwd);
   const engine = new HandlebarsTemplateEngine();
   const logger = options.logger ?? new ConsoleLogger();
   const registry = new InMemoryPluginRegistry();
 
   const discoveries: IPluginDiscovery[] = [...(options.discoveries ?? [])];
   if (!options.disableDefaultLocalDiscovery) {
-    const pluginsRoot =
-      options.pluginsRoot ?? resolveDefaultPluginsRoot(fs, cwd);
     discoveries.push(new LocalPluginDiscovery(pluginsRoot));
   }
 
@@ -111,6 +120,7 @@ export async function createContainer(
 
   const templates = buildTemplateRepository(packageTemplatesRoot, registry);
   const hooks = new DeclarativeHookRunner(registry, engine, logger);
+  const initDeps = { fs, templates, engine, logger, hooks };
 
   const packageIds = new Set(
     await new FileTemplateRepository(packageTemplatesRoot).listTemplateIds(),
@@ -140,10 +150,24 @@ export async function createContainer(
     plugins: registry,
     config,
     hooks,
-    initProject: new InitProject({ fs, templates, engine, logger, hooks }),
+    cwd,
+    pluginsRoot,
+    packageTemplatesRoot,
+    initProject: new InitProject(initDeps),
+    planProject: new PlanProject(initDeps),
     getVersion: new GetVersion(),
     listPlugins: new ListPlugins(registry),
     listTemplates: new ListTemplates(templates),
+    runDoctor: new RunDoctor({
+      fs,
+      templates,
+      plugins: registry,
+      config,
+      cwd,
+      pluginsRoot,
+      packageTemplatesRoot,
+    }),
+    validatePlugins: new ValidatePlugins(registry),
   };
 }
 

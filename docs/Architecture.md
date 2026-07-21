@@ -58,6 +58,9 @@ composition → everything (wiring only)
 | `LoadPlugins` | Register built-ins, discover local plugins, populate registry |
 | `ListPlugins` | Return sorted loaded plugin descriptors |
 | `ListTemplates` | Return available template pack summaries (package + plugins) |
+| `RunDoctor` | Environment / templates / plugins / config health checks |
+| `ValidatePlugins` | Residual validation of loaded plugin descriptors |
+| `PlanProject` | Dry-run plan with create vs overwrite per path |
 
 ## Ports (providers)
 

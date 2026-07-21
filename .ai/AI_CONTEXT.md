@@ -5,10 +5,10 @@
 | Field | Value |
 |-------|--------|
 | Name | Aetheris |
-| Version | 0.3.0 |
+| Version | 0.3.1 |
 | Type | AI Software Engineering Framework (CLI generator) |
-| Phase | Extensibility (safe) complete |
-| Milestone | v0.3.0 Extensibility |
+| Phase | DX polish on safe extensibility |
+| Milestone | v0.3.1 |
 | Architecture | Modular Monolith |
 | Backend runtime | Node.js + TypeScript (ESM) |
 | CLI | Commander |
@@ -109,8 +109,11 @@ examples/
 - [x] Plugin layout specification (`docs/PLUGIN_LAYOUT.md`)
 - [x] Optional local plugin integrity (sha256)
 - [x] Optional interactive description prompt (`--yes` skips)
+- [x] `aetheris doctor`
+- [x] `aetheris plugins validate`
+- [x] `init --diff` create/overwrite plan
 - [ ] Remote signed packs (future)
-- [ ] Diff mode for generators (future)
+- [ ] Content-level diff (future)
 
 ## Notes for assistants
 

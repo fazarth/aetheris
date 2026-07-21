@@ -6,6 +6,8 @@ export interface GenerateRequest {
   readonly description?: string;
   /** When true, resolve and render plan without writing files. */
   readonly dryRun?: boolean;
+  /** Suppress success log (used by plan/diff). */
+  readonly quiet?: boolean;
 }
 
 export interface GenerateResult {

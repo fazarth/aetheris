@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| Version | **0.3.0** |
-| Phase | Extensibility (safe) complete |
+| Version | **0.3.1** |
+| Phase | DX polish (doctor / validate / diff) |
 | Architecture | Modular Monolith · Clean Architecture |
 | Stack | Node.js · TypeScript · Commander · Handlebars |
 | Package manager | pnpm |
@@ -50,6 +50,15 @@ pnpm aetheris init preview-app --dry-run
 
 # Skip optional interactive description prompt
 pnpm aetheris init my-app --yes
+
+# Environment check
+pnpm aetheris doctor
+
+# Validate loaded plugins
+pnpm aetheris plugins validate
+
+# Path-level create/overwrite plan (no write)
+pnpm aetheris init existing-app --diff --force
 ```
 
 Generated projects include `.ai/`, `docs/`, and a modular TypeScript skeleton ready for AI-assisted development.

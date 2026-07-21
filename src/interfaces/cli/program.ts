@@ -39,6 +39,7 @@ export function buildProgram(container: ApplicationContainer): Command {
     )
     .option('-f, --force', 'allow non-empty target directory', false)
     .option('--dry-run', 'preview files without writing', false)
+    .option('--diff', 'show create/overwrite plan without writing', false)
     .option('-y, --yes', 'skip interactive prompts', false)
     .action(async (name: string, options: {
       template: string;
@@ -46,13 +47,14 @@ export function buildProgram(container: ApplicationContainer): Command {
       description?: string;
       force?: boolean;
       dryRun?: boolean;
+      diff?: boolean;
       yes?: boolean;
     }) => {
       const parent = options.directory
         ? container.fs.resolve(options.directory)
         : container.fs.resolve(process.cwd());
       const targetDirectory = path.join(parent, name);
-      const dryRun = Boolean(options.dryRun);
+      const dryRun = Boolean(options.dryRun) || Boolean(options.diff);
 
       try {
         let description = options.description;
@@ -61,6 +63,33 @@ export function buildProgram(container: ApplicationContainer): Command {
             'Description (optional, Enter to skip): ',
             description,
           );
+        }
+
+        if (options.diff) {
+          const plan = await container.planProject.execute({
+            projectName: name,
+            targetDirectory,
+            templateId: options.template,
+            force: Boolean(options.force),
+            description,
+          });
+          const creates = plan.files.filter((f) => f.status === 'create').length;
+          const overwrites = plan.files.filter((f) => f.status === 'overwrite').length;
+
+          container.logger.info('');
+          container.logger.info(`Diff plan for ${plan.projectName}`);
+          container.logger.info(`  Template : ${plan.templateId}`);
+          container.logger.info(`  Location : ${plan.targetDirectory}`);
+          container.logger.info(
+            `  Files    : ${plan.files.length} (${creates} create, ${overwrites} overwrite)`,
+          );
+          container.logger.info('');
+          for (const file of plan.files) {
+            const mark = file.status === 'overwrite' ? 'M' : 'A';
+            container.logger.info(`  ${mark} ${file.path}`);
+          }
+          container.logger.info('');
+          return;
         }
 
         const result = await container.initProject.execute({
@@ -92,6 +121,32 @@ export function buildProgram(container: ApplicationContainer): Command {
           container.logger.info('  pnpm install');
           container.logger.info('  cat .ai/AI_CONTEXT.md');
           container.logger.info('');
+        }
+      } catch (error) {
+        reportError(error, container);
+      }
+    });
+
+  program
+    .command('doctor')
+    .description('Check environment, templates, plugins, and config')
+    .action(async () => {
+      try {
+        const report = await container.runDoctor.execute();
+        container.logger.info(`Aetheris doctor v${report.version}`);
+        container.logger.info(`  Node : ${report.node}`);
+        container.logger.info(`  Cwd  : ${report.cwd}`);
+        container.logger.info(`  Plugins root: ${report.pluginsRoot}`);
+        container.logger.info('');
+        for (const check of report.checks) {
+          const icon =
+            check.status === 'ok' ? '✔' : check.status === 'warn' ? '!' : '✖';
+          container.logger.info(`  ${icon} [${check.status}] ${check.id}: ${check.message}`);
+        }
+        container.logger.info('');
+        container.logger.info(report.ok ? 'Doctor: PASS' : 'Doctor: FAIL');
+        if (!report.ok) {
+          process.exitCode = 1;
         }
       } catch (error) {
         reportError(error, container);
@@ -134,6 +189,33 @@ export function buildProgram(container: ApplicationContainer): Command {
           container.logger.info(`    templates: ${templates}`);
           container.logger.info(`    hooks: ${hooks}  integrity: ${integrity}`);
           container.logger.info('');
+        }
+      } catch (error) {
+        reportError(error, container);
+      }
+    });
+
+  plugins
+    .command('validate')
+    .description('Validate loaded plugins (layout already enforced at discovery)')
+    .action(() => {
+      try {
+        const report = container.validatePlugins.execute();
+        container.logger.info('Plugin validation:');
+        container.logger.info('');
+        for (const plugin of report.plugins) {
+          const icon = plugin.ok ? '✔' : '✖';
+          container.logger.info(
+            `  ${icon} ${plugin.id}@${plugin.version} [${plugin.source}] templates=${plugin.templates.length} hooks=${plugin.hooks} integrity=${plugin.integrity}`,
+          );
+          for (const issue of plugin.issues) {
+            container.logger.info(`      - ${issue}`);
+          }
+        }
+        container.logger.info('');
+        container.logger.info(report.ok ? 'Validate: PASS' : 'Validate: FAIL');
+        if (!report.ok) {
+          process.exitCode = 1;
         }
       } catch (error) {
         reportError(error, container);
