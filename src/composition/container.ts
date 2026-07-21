@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { stdin as input, stdout as output } from 'node:process';
+import { HashPluginIntegrity } from '../application/hash-plugin-integrity.js';
 import { DeclarativeHookRunner } from '../application/declarative-hook-runner.js';
 import { GetVersion } from '../application/get-version.js';
 import { InitProject } from '../application/init-project.js';
@@ -48,6 +49,7 @@ export interface ApplicationContainer {
   readonly listTemplates: ListTemplates;
   readonly runDoctor: RunDoctor;
   readonly validatePlugins: ValidatePlugins;
+  readonly hashPluginIntegrity: HashPluginIntegrity;
 }
 
 export interface CreateContainerOptions {
@@ -154,7 +156,7 @@ export async function createContainer(
     pluginsRoot,
     packageTemplatesRoot,
     initProject: new InitProject(initDeps),
-    planProject: new PlanProject(initDeps),
+    planProject: new PlanProject({ fs, templates, engine }),
     getVersion: new GetVersion(),
     listPlugins: new ListPlugins(registry),
     listTemplates: new ListTemplates(templates),
@@ -168,6 +170,7 @@ export async function createContainer(
       packageTemplatesRoot,
     }),
     validatePlugins: new ValidatePlugins(registry),
+    hashPluginIntegrity: new HashPluginIntegrity(fs),
   };
 }
 

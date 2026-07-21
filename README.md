@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| Version | **0.3.1** |
-| Phase | DX polish (doctor / validate / diff) |
+| Version | **0.4.0** |
+| Phase | Release polish (content diff · integrity hash · packaging) |
 | Architecture | Modular Monolith · Clean Architecture |
 | Stack | Node.js · TypeScript · Commander · Handlebars |
 | Package manager | pnpm |
@@ -57,8 +57,12 @@ pnpm aetheris doctor
 # Validate loaded plugins
 pnpm aetheris plugins validate
 
-# Path-level create/overwrite plan (no write)
+# Path + content plan (no write)
 pnpm aetheris init existing-app --diff --force
+
+# Generate sha256 integrity map for a local plugin
+pnpm aetheris plugins hash ./examples/plugins/example-hello
+# pnpm aetheris plugins hash ./path/to/plugin --write
 ```
 
 Generated projects include `.ai/`, `docs/`, and a modular TypeScript skeleton ready for AI-assisted development.

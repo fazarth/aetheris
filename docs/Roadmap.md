@@ -1,43 +1,31 @@
 # Roadmap — Aetheris
 
-## Version 0.1.0 — Project Foundation
+## Shipped
 
-### M0–M2
+| Version | Theme | Status |
+|---------|--------|--------|
+| 0.1.0 | Foundation (docs, CLI, init) | Done |
+| 0.2.0 | Generator depth (templates, dry-run, config) | Done |
+| 0.3.0 | Safe extensibility (hooks, layout, integrity) | Done |
+| 0.3.1 | DX polish (doctor, validate, path diff) | Done |
+| **0.4.0** | **Release polish (content diff, hash tool, packaging)** | **Done** |
 
-**Status:** Done (docs spine, CLI + init, plugin seam)
+### 0.4.0 checklist
 
-## Version 0.2.0 — Generator Depth
-
-**Status:** Done  
-
-- [x] Plugin template roots, templates list, ts-lib/ts-cli, dry-run, config, ADR stubs  
-
-## Version 0.3.0 — Extensibility (safe)
-
-**Status:** Done  
-
-- [x] Declarative hooks (allowlist `log`)  
-- [x] Plugin layout specification  
-- [x] Optional sha256 integrity  
-- [x] Optional interactive description prompt (`--yes`)  
-- [x] No dynamic JS plugin execution  
-
-## Version 0.3.1 — DX Polish
-
-**Status:** Done  
-
-- [x] `aetheris doctor` environment/template/plugin checks  
-- [x] `aetheris plugins validate`  
-- [x] `aetheris init --diff` create/overwrite plan (no write)  
+- [x] Content-level `init --diff` (create / change / same)  
+- [x] Shared project planner (DRY)  
+- [x] `plugins hash` integrity map generator  
+- [x] CHANGELOG + npm package files polish  
+- [x] Tests + doctor smoke  
 
 ## Explicitly not scheduled
 
-Cloud · Auth · Database product · Dashboard · Billing · AI Chat · Microservices · Remote unsigned packs · Shell plugin hooks  
+Cloud · Auth · Database product · Dashboard · Billing · AI Chat · Microservices · Remote unsigned packs · Shell / dynamic JS plugin hooks  
 
 ## Future candidates
 
-- Remote signed packs  
-- Content-level diff (not only path create/overwrite)  
+- Remote packs with signed manifests  
+- Unified interactive wizard (still non-secret fields only)  
 - Additional safe declarative hook actions  
 
 ## Change process

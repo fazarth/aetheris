@@ -60,7 +60,9 @@ composition → everything (wiring only)
 | `ListTemplates` | Return available template pack summaries (package + plugins) |
 | `RunDoctor` | Environment / templates / plugins / config health checks |
 | `ValidatePlugins` | Residual validation of loaded plugin descriptors |
-| `PlanProject` | Dry-run plan with create vs overwrite per path |
+| `PlanProject` | Content-aware dry-run plan (`create` / `change` / `same`) |
+| `HashPluginIntegrity` | Build optional sha256 integrity map for a plugin directory |
+| `ProjectPlanner` | Shared validate+render plan used by init/diff |
 
 ## Ports (providers)
 
@@ -85,8 +87,10 @@ composition → everything (wiring only)
 - **Policy:** package templates win on id collision  
 - **Composite repository:** package root first, then each local plugin's `templates/` root  
 - **Hooks:** declarative allowlisted actions only (`log`) — **no dynamic JS plugins**  
-- **Integrity:** optional per-file sha256 in plugin manifest  
+- **Integrity:** optional per-file sha256 in plugin manifest; generate with `plugins hash`  
+- **Diff:** content-aware plan via shared `ProjectPlanner`  
 - **Layout spec:** `docs/PLUGIN_LAYOUT.md`  
+- **DX:** `doctor`, `plugins validate` 
 
 ### Explicitly rejected / deferred
 

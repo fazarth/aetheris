@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -60,11 +60,9 @@ describe('DX polish (doctor / validate / diff)', () => {
     expect(report.plugins.some((p) => p.id === 'core')).toBe(true);
   });
 
-  it('planProject marks create vs overwrite', async () => {
+  it('planProject marks create vs change vs same', async () => {
     const parent = await tempDir();
     const target = path.join(parent, 'plan-app');
-    await mkdir(target, { recursive: true });
-    await writeFile(path.join(target, 'README.md'), 'old', 'utf8');
 
     const container = await createContainer({
       templatesRoot,
@@ -72,17 +70,32 @@ describe('DX polish (doctor / validate / diff)', () => {
       disableDefaultLocalDiscovery: true,
     });
 
+    // First generate fully
+    await container.initProject.execute({
+      projectName: 'plan-app',
+      targetDirectory: target,
+      templateId: 'default-ts-app',
+      force: false,
+      description: 'Plan demo',
+    });
+
+    // Corrupt one file
+    await writeFile(path.join(target, 'README.md'), 'old', 'utf8');
+
     const plan = await container.planProject.execute({
       projectName: 'plan-app',
       targetDirectory: target,
       templateId: 'default-ts-app',
       force: true,
+      description: 'Plan demo',
     });
 
     expect(plan.dryRun).toBe(true);
     const readme = plan.files.find((f) => f.path === 'README.md');
-    expect(readme?.status).toBe('overwrite');
+    expect(readme?.status).toBe('change');
     const main = plan.files.find((f) => f.path === 'src/main.ts');
-    expect(main?.status).toBe('create');
+    expect(main?.status).toBe('same');
+    expect(plan.summary.change).toBeGreaterThanOrEqual(1);
+    expect(plan.summary.same).toBeGreaterThan(0);
   });
 });

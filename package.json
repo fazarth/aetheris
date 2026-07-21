@@ -1,6 +1,6 @@
 {
   "name": "aetheris",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "AI Software Engineering Framework — CLI that generates production-ready foundations for AI-assisted development",
   "type": "module",
   "license": "MIT",
@@ -16,6 +16,8 @@
     "templates",
     "README.md",
     "LICENSE",
+    "CHANGELOG.md",
+    "aetheris.config.example.json",
     ".ai",
     "docs"
   ],
@@ -24,7 +26,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "aetheris": "node dist/interfaces/cli/main.js",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "pnpm build && pnpm test"
   },
   "engines": {
     "node": ">=20"

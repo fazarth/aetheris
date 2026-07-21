@@ -103,6 +103,16 @@ Hooks bound to a plugin run only when the selected template id is declared in th
 2. Plugin template roots are appended.  
 3. On template id collision, **package wins**; a warning is logged.
 
+## Integrity helper
+
+```bash
+aetheris plugins hash .aetheris/plugins/my-plugin
+aetheris plugins hash .aetheris/plugins/my-plugin --write
+```
+
+`--write` merges the map into `plugin.json`. Prefer committing integrity for shared plugins.
+
 ## Security notes
 
 See `docs/Security.md`. Local plugins are a **user trust boundary**. Prefer integrity hashes for shared/team plugins.
+

@@ -39,7 +39,7 @@ export function buildProgram(container: ApplicationContainer): Command {
     )
     .option('-f, --force', 'allow non-empty target directory', false)
     .option('--dry-run', 'preview files without writing', false)
-    .option('--diff', 'show create/overwrite plan without writing', false)
+    .option('--diff', 'content-aware create/change plan without writing', false)
     .option('-y, --yes', 'skip interactive prompts', false)
     .action(async (name: string, options: {
       template: string;
@@ -73,20 +73,25 @@ export function buildProgram(container: ApplicationContainer): Command {
             force: Boolean(options.force),
             description,
           });
-          const creates = plan.files.filter((f) => f.status === 'create').length;
-          const overwrites = plan.files.filter((f) => f.status === 'overwrite').length;
 
           container.logger.info('');
           container.logger.info(`Diff plan for ${plan.projectName}`);
           container.logger.info(`  Template : ${plan.templateId}`);
           container.logger.info(`  Location : ${plan.targetDirectory}`);
           container.logger.info(
-            `  Files    : ${plan.files.length} (${creates} create, ${overwrites} overwrite)`,
+            `  Files    : ${plan.files.length} (${plan.summary.create} create, ${plan.summary.change} change, ${plan.summary.same} same)`,
           );
           container.logger.info('');
           for (const file of plan.files) {
-            const mark = file.status === 'overwrite' ? 'M' : 'A';
+            if (file.status === 'same') {
+              continue;
+            }
+            const mark = file.status === 'change' ? 'M' : 'A';
             container.logger.info(`  ${mark} ${file.path}`);
+          }
+          if (plan.summary.same > 0) {
+            container.logger.info('');
+            container.logger.info(`  (${plan.summary.same} unchanged file(s) omitted)`);
           }
           container.logger.info('');
           return;
@@ -216,6 +221,34 @@ export function buildProgram(container: ApplicationContainer): Command {
         container.logger.info(report.ok ? 'Validate: PASS' : 'Validate: FAIL');
         if (!report.ok) {
           process.exitCode = 1;
+        }
+      } catch (error) {
+        reportError(error, container);
+      }
+    });
+
+  plugins
+    .command('hash')
+    .description('Print sha256 integrity map for a local plugin directory (stdout JSON)')
+    .argument('<pluginDir>', 'path to plugin folder containing plugin.json')
+    .option('--write', 'merge integrity into plugin.json (rewrites file)', false)
+    .action(async (pluginDir: string, options: { write?: boolean }) => {
+      try {
+        const result = await container.hashPluginIntegrity.execute(pluginDir);
+        if (options.write) {
+          const manifestPath = container.fs.join(result.pluginRoot, 'plugin.json');
+          const raw = await container.fs.readFile(manifestPath);
+          const parsed = JSON.parse(raw) as Record<string, unknown>;
+          parsed.integrity = result.integrity;
+          await container.fs.writeFile(
+            manifestPath,
+            `${JSON.stringify(parsed, null, 2)}\n`,
+          );
+          container.logger.success(
+            `Wrote integrity (${result.fileCount} files) to ${manifestPath}`,
+          );
+        } else {
+          container.logger.info(JSON.stringify(result.integrity, null, 2));
         }
       } catch (error) {
         reportError(error, container);
