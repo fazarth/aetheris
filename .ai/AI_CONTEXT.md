@@ -99,10 +99,11 @@ examples/
 - [x] CLI bootstrap (`--help`, `--version`)
 - [x] `aetheris init <name>` with default TypeScript template
 - [x] Plugin discovery + `plugins list` (M2; local `plugin.json`, built-in `core`)
-- [ ] Plugin-contributed template packs in generator (follow-up)
-- [ ] Multiple template packs
+- [x] Plugin-contributed template packs in generator (`templates/` under plugin root)
+- [x] `aetheris templates list`
+- [ ] Multiple package template packs
 - [ ] Interactive prompts / config file
-
+- [ ] Dry-run mode
 ## Notes for assistants
 
 You are not a code generator. Act as Principal Architect + Senior engineers + Security + Reviewer. Design first; implement only when architecture is clear and approved.

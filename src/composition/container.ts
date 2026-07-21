@@ -1,6 +1,8 @@
+import path from 'node:path';
 import { GetVersion } from '../application/get-version.js';
 import { InitProject } from '../application/init-project.js';
 import { ListPlugins } from '../application/list-plugins.js';
+import { ListTemplates } from '../application/list-templates.js';
 import { LoadPlugins } from '../application/load-plugins.js';
 import type {
   IFileSystem,
@@ -10,6 +12,7 @@ import type {
   ITemplateEngine,
   ITemplateRepository,
 } from '../application/ports.js';
+import { CompositeTemplateRepository } from '../infrastructure/composite-template-repository.js';
 import { ConsoleLogger } from '../infrastructure/console-logger.js';
 import { FileTemplateRepository } from '../infrastructure/file-template-repository.js';
 import { HandlebarsTemplateEngine } from '../infrastructure/handlebars-template-engine.js';
@@ -27,15 +30,14 @@ export interface ApplicationContainer {
   readonly initProject: InitProject;
   readonly getVersion: GetVersion;
   readonly listPlugins: ListPlugins;
+  readonly listTemplates: ListTemplates;
 }
 
 export interface CreateContainerOptions {
   templatesRoot?: string;
   pluginsRoot?: string;
   logger?: ILogger;
-  /** Extra discoveries (tests). Built-in local discovery still added if pluginsRoot set. */
   discoveries?: readonly IPluginDiscovery[];
-  /** Skip default local discovery under pluginsRoot / cwd. */
   disableDefaultLocalDiscovery?: boolean;
 }
 
@@ -46,31 +48,72 @@ function resolveDefaultPluginsRoot(fs: IFileSystem): string {
   return fs.resolve(process.cwd(), '.aetheris', 'plugins');
 }
 
+function buildTemplateRepository(
+  packageTemplatesRoot: string,
+  registry: IPluginRegistry,
+): CompositeTemplateRepository {
+  const roots: FileTemplateRepository[] = [
+    new FileTemplateRepository(packageTemplatesRoot, 'package'),
+  ];
+
+  const seen = new Set<string>();
+  for (const plugin of registry.list()) {
+    if (plugin.source !== 'local' || !plugin.rootPath) {
+      continue;
+    }
+    const templatesDir = path.join(plugin.rootPath, 'templates');
+    if (seen.has(templatesDir)) {
+      continue;
+    }
+    seen.add(templatesDir);
+    roots.push(
+      new FileTemplateRepository(templatesDir, `plugin:${plugin.id}`),
+    );
+  }
+
+  return new CompositeTemplateRepository(roots);
+}
+
 export async function createContainer(
   options: CreateContainerOptions = {},
 ): Promise<ApplicationContainer> {
   const fs = new NodeFileSystem();
-  const templates = new FileTemplateRepository(
-    options.templatesRoot ?? FileTemplateRepository.defaultRoot(),
-  );
+  const packageTemplatesRoot =
+    options.templatesRoot ?? FileTemplateRepository.defaultRoot();
   const engine = new HandlebarsTemplateEngine();
   const logger = options.logger ?? new ConsoleLogger();
   const registry = new InMemoryPluginRegistry();
 
   const discoveries: IPluginDiscovery[] = [...(options.discoveries ?? [])];
   if (!options.disableDefaultLocalDiscovery) {
-    const pluginsRoot =
-      options.pluginsRoot ?? resolveDefaultPluginsRoot(fs);
+    const pluginsRoot = options.pluginsRoot ?? resolveDefaultPluginsRoot(fs);
     discoveries.push(new LocalPluginDiscovery(pluginsRoot));
   }
 
-  const loadPlugins = new LoadPlugins({
+  await new LoadPlugins({
     registry,
     discoveries,
     logger,
     builtIns: [createCorePlugin()],
-  });
-  await loadPlugins.execute();
+  }).execute();
+
+  const templates = buildTemplateRepository(packageTemplatesRoot, registry);
+
+  const packageIds = new Set(
+    await new FileTemplateRepository(packageTemplatesRoot).listTemplateIds(),
+  );
+  for (const plugin of registry.list()) {
+    if (plugin.source !== 'local') {
+      continue;
+    }
+    for (const templateId of plugin.templates) {
+      if (packageIds.has(templateId)) {
+        logger.warn(
+          `Plugin "${plugin.id}" template "${templateId}" is shadowed by package templates (package wins).`,
+        );
+      }
+    }
+  }
 
   return {
     fs,
@@ -81,5 +124,6 @@ export async function createContainer(
     initProject: new InitProject({ fs, templates, engine, logger }),
     getVersion: new GetVersion(),
     listPlugins: new ListPlugins(registry),
+    listTemplates: new ListTemplates(templates),
   };
 }

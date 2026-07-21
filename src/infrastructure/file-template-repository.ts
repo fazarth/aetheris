@@ -2,13 +2,17 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TemplateNotFoundError } from '../domain/errors.js';
-import type { TemplateManifest } from '../domain/types.js';
+import type { TemplateManifest, TemplateSummary } from '../domain/types.js';
 import type { ITemplateRepository } from '../application/ports.js';
+
 
 const MANIFEST_FILE = 'template.json';
 
 export class FileTemplateRepository implements ITemplateRepository {
-  constructor(private readonly templatesRoot: string) {}
+  constructor(
+    private readonly templatesRoot: string,
+    readonly sourceLabel: string = 'package',
+  ) {}
 
   static defaultRoot(): string {
     const here = path.dirname(fileURLToPath(import.meta.url));
@@ -69,6 +73,57 @@ export class FileTemplateRepository implements ITemplateRepository {
 
     const absolute = path.join(this.templateDir(templateId), relativePath);
     return fs.readFile(absolute, 'utf8');
+  }
+
+  async listTemplateIds(): Promise<readonly string[]> {
+    const exists = await fs
+      .access(this.templatesRoot)
+      .then(() => true)
+      .catch(() => false);
+    if (!exists) {
+      return [];
+    }
+
+    const entries = await fs.readdir(this.templatesRoot, {
+      withFileTypes: true,
+    });
+    const ids: string[] = [];
+
+    for (const entry of entries) {
+      if (!entry.isDirectory() || entry.name.startsWith('.')) {
+        continue;
+      }
+      const manifestPath = path.join(
+        this.templatesRoot,
+        entry.name,
+        MANIFEST_FILE,
+      );
+      const hasManifest = await fs
+        .access(manifestPath)
+        .then(() => true)
+        .catch(() => false);
+      if (hasManifest) {
+        ids.push(entry.name);
+      }
+    }
+
+    return ids.sort((a, b) => a.localeCompare(b));
+  }
+
+  async listSummaries(): Promise<readonly TemplateSummary[]> {
+    const ids = await this.listTemplateIds();
+    const summaries: TemplateSummary[] = [];
+    for (const id of ids) {
+      const manifest = await this.getManifest(id);
+      summaries.push({
+        id: manifest.id,
+        name: manifest.name,
+        version: manifest.version,
+        description: manifest.description,
+        source: this.sourceLabel,
+      });
+    }
+    return summaries;
   }
 
   private async walk(

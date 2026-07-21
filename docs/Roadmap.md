@@ -34,15 +34,16 @@
 - [x] `aetheris plugins list`  
 - [x] Docs + tests for plugin loading  
 
-**M2 note:** discovery + list only. Local plugins do not yet inject template packs into `init` (follow-up).
+**M2 note:** discovery + list shipped. Plugin template packs are wired into `init` via composite repository (package wins on id collision).
 
-## Version 0.2.x — Generator Depth (planned)
+## Version 0.2.x — Generator Depth (in progress)
 
-- Additional template packs (e.g. library-only, CLI-only)  
-- Dry-run mode  
-- Config file for defaults  
-- Richer generated Architecture/ADR stubs  
-- Plugin-contributed template roots wired into `ITemplateRepository`  
+- [x] Plugin-contributed template roots wired into `ITemplateRepository`  
+- [x] `aetheris templates list`  
+- [ ] Additional package template packs (e.g. library-only, CLI-only)  
+- [ ] Dry-run mode  
+- [ ] Config file for defaults  
+- [ ] Richer generated Architecture/ADR stubs  
 
 ## Version 0.3.x — Extensibility (planned)
 

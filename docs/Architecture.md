@@ -57,6 +57,7 @@ composition → everything (wiring only)
 | `GetVersion` | Return package version string |
 | `LoadPlugins` | Register built-ins, discover local plugins, populate registry |
 | `ListPlugins` | Return sorted loaded plugin descriptors |
+| `ListTemplates` | Return available template pack summaries (package + plugins) |
 
 ## Ports (providers)
 
@@ -72,20 +73,21 @@ composition → everything (wiring only)
 
 ## Plugin model
 
-### Shipped (M2)
+### Shipped (M2 + generator wiring)
 
 - **Built-in:** `core` plugin (declares `default-ts-app` template id)  
 - **Local discovery:** directories under `AETHERIS_PLUGINS_DIR` or `./.aetheris/plugins/<name>/plugin.json`  
-- **CLI:** `aetheris plugins list`  
-- **Policy:** built-ins win on id collision; local duplicates are skipped with a warning  
+- **CLI:** `aetheris plugins list`, `aetheris templates list`  
+- **Policy:** package templates win on id collision; local plugin packs live under `<plugin>/templates/<id>/`  
+- **Composite repository:** package root first, then each local plugin's `templates/` root  
 
-### Declared for later (not yet wired into generator)
+### Declared for later
 
 - Additional CLI commands from plugins  
-- Template packs contributed into `ITemplateRepository`  
 - Lifecycle hooks: `beforeGenerate`, `afterGenerate`  
+- Dynamic JS plugin modules  
 
-See `examples/plugins/` for a sample local manifest.
+See `examples/plugins/` for a sample local plugin + `hello-lib` template.
 
 ## Generation pipeline
 

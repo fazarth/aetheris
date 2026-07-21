@@ -18,6 +18,7 @@ interface PluginManifestFile {
  *
  * Layout:
  *   <root>/<plugin-folder>/plugin.json
+ *   <root>/<plugin-folder>/templates/<template-id>/template.json
  */
 export class LocalPluginDiscovery implements IPluginDiscovery {
   constructor(private readonly root: string) {}
@@ -49,7 +50,8 @@ export class LocalPluginDiscovery implements IPluginDiscovery {
         continue;
       }
 
-      const manifestPath = path.join(root, entry.name, 'plugin.json');
+      const pluginRoot = path.join(root, entry.name);
+      const manifestPath = path.join(pluginRoot, 'plugin.json');
       const hasManifest = await fs
         .access(manifestPath)
         .then(() => true)
@@ -58,13 +60,16 @@ export class LocalPluginDiscovery implements IPluginDiscovery {
         continue;
       }
 
-      plugins.push(await this.readManifest(manifestPath));
+      plugins.push(await this.readManifest(manifestPath, pluginRoot));
     }
 
     return plugins;
   }
 
-  private async readManifest(manifestPath: string): Promise<PluginDescriptor> {
+  private async readManifest(
+    manifestPath: string,
+    pluginRoot: string,
+  ): Promise<PluginDescriptor> {
     let raw: string;
     try {
       raw = await fs.readFile(manifestPath, 'utf8');
@@ -79,7 +84,11 @@ export class LocalPluginDiscovery implements IPluginDiscovery {
       throw new PluginLoadError(`Invalid JSON in plugin manifest: ${manifestPath}`);
     }
 
-    if (typeof parsed.id !== 'string' || typeof parsed.name !== 'string' || typeof parsed.version !== 'string') {
+    if (
+      typeof parsed.id !== 'string' ||
+      typeof parsed.name !== 'string' ||
+      typeof parsed.version !== 'string'
+    ) {
       throw new PluginLoadError(
         `Plugin manifest missing id/name/version: ${manifestPath}`,
       );
@@ -99,6 +108,7 @@ export class LocalPluginDiscovery implements IPluginDiscovery {
       description,
       source: 'local',
       templates,
+      rootPath: pluginRoot,
     };
   }
 

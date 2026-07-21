@@ -2,6 +2,6 @@
   "id": "example-hello",
   "name": "Example Hello Plugin",
   "version": "0.1.0",
-  "description": "Sample local plugin manifest for Aetheris discovery (M2). Place under .aetheris/plugins/<name>/.",
-  "templates": []
+  "description": "Sample local plugin with a mini template pack for Aetheris.",
+  "templates": ["hello-lib"]
 }

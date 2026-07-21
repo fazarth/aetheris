@@ -1,5 +1,9 @@
 import type { PluginDescriptor } from '../domain/plugin.js';
-import type { GenerateResult, TemplateManifest } from '../domain/types.js';
+import type {
+  GenerateResult,
+  TemplateManifest,
+  TemplateSummary,
+} from '../domain/types.js';
 
 export interface IFileSystem {
   exists(path: string): Promise<boolean>;
@@ -22,6 +26,8 @@ export interface ITemplateRepository {
   getManifest(templateId: string): Promise<TemplateManifest>;
   listFiles(templateId: string): Promise<readonly string[]>;
   readTemplateFile(templateId: string, relativePath: string): Promise<string>;
+  listTemplateIds(): Promise<readonly string[]>;
+  listSummaries(): Promise<readonly TemplateSummary[]>;
 }
 
 export interface ILogger {
@@ -41,4 +47,4 @@ export interface IPluginDiscovery {
   discover(): Promise<readonly PluginDescriptor[]>;
 }
 
-export type { GenerateResult };
+export type { GenerateResult, TemplateSummary };

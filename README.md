@@ -47,13 +47,16 @@ pnpm aetheris init my-app
 
 # List built-in + local plugins
 pnpm aetheris plugins list
+
+# List package + plugin templates
+pnpm aetheris templates list
 ```
 
 Generated projects include `.ai/`, `docs/`, and a modular TypeScript skeleton ready for AI-assisted development.
 
 ### Local plugins
 
-By default Aetheris scans `./.aetheris/plugins/*/plugin.json` (or `AETHERIS_PLUGINS_DIR`). See [`examples/plugins/`](examples/plugins/).
+By default Aetheris scans `./.aetheris/plugins/*/plugin.json` (or `AETHERIS_PLUGINS_DIR`). Plugin template packs live under `templates/<id>/` inside the plugin folder. See [`examples/plugins/`](examples/plugins/).
 
 ---
 

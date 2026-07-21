@@ -91,6 +91,35 @@ export function buildProgram(container: ApplicationContainer): Command {
       }
     });
 
+  const templates = program
+    .command('templates')
+    .description('Inspect available project templates');
+
+  templates
+    .command('list')
+    .description('List package and plugin template packs')
+    .action(async () => {
+      try {
+        const items = await container.listTemplates.execute();
+        if (items.length === 0) {
+          container.logger.info('No templates found.');
+          return;
+        }
+
+        container.logger.info('Available templates:');
+        container.logger.info('');
+        for (const item of items) {
+          container.logger.info(
+            `  ${item.id}@${item.version}  [${item.source}]  ${item.name}`,
+          );
+          container.logger.info(`    ${item.description}`);
+          container.logger.info('');
+        }
+      } catch (error) {
+        reportError(error, container);
+      }
+    });
+
   return program;
 }
 

@@ -20,3 +20,11 @@ export interface TemplateManifest {
   readonly description: string;
   readonly engine: 'handlebars';
 }
+
+export interface TemplateSummary {
+  readonly id: string;
+  readonly name: string;
+  readonly version: string;
+  readonly description: string;
+  readonly source: string;
+}

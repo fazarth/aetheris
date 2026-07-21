@@ -1,0 +1,7 @@
+{
+  "id": "hello-lib",
+  "name": "Hello Library",
+  "version": "0.1.0",
+  "description": "Minimal library scaffold from the example-hello plugin",
+  "engine": "handlebars"
+}

@@ -22,16 +22,16 @@ v0.1 implements providers + built-in template pack. **M2** adds:
 - Local folder discovery (`plugin.json`)  
 - `aetheris plugins list`  
 
-Local plugins are **metadata-only** in M2 (listable). Contributing template roots/hooks into `init` is a deliberate follow-up so discovery can ship without over-building the generator.
+Local plugins are **listable** and may contribute template packs under `<pluginRoot>/templates/<id>/`. Package templates still win on id collision. Dynamic JS plugin modules and generate hooks remain deferred.
 
 ## Consequences
 
 - Positive: testability, swappable infra, clear extension story  
 - Negative: more files/interfaces than a script-style CLI  
-- M2 trade-off: discoverability without full plugin power yet (avoids premature template multi-root complexity)
+- Trade-off: multi-root template lookup is simple (ordered composite) rather than a full plugin runtime
 
 ## Alternatives
 
 - God-object CLI script — fast start, poor longevity  
 - Runtime service locator scattered everywhere — harder to track dependencies  
-- Full plugin runtime (dynamic import of JS modules) in M2 — deferred for security and simplicity 
+- Full plugin runtime (dynamic import of JS modules) early — deferred for security and simplicity 
