@@ -5,30 +5,25 @@
 | Field | Value |
 |-------|--------|
 | Name | Aetheris |
-| Version | 0.4.1 (from package.json) |
+| Version | 0.4.2 (from package.json) |
 | Type | AI Software Engineering Framework (CLI generator) |
-| Phase | Hardening & truth |
-| Milestone | v0.4.1 |
+| Phase | RC remediation → 1.0 readiness |
+| Milestone | v0.4.2 / RC |
 | Architecture | Modular Monolith |
 | Backend runtime | Node.js + TypeScript (ESM) |
 | CLI | Commander |
 | Templates | Handlebars |
 | Package manager | pnpm |
 | Tests | Vitest |
-| Binary / package | `aetheris` |
+| Binary / package | `aetheris` (CLI-only; no library API promise) |
 
 ## Goal
 
 Build an extensible CLI framework capable of generating enterprise-grade software foundations optimized for AI-assisted development.
 
-## What Aetheris standardizes
+## Public contract
 
-- Project structure
-- Documentation
-- Architecture
-- Coding standards
-- AI context (`.ai/`)
-- Development workflow
+See `docs/COMPATIBILITY.md` and `docs/EXIT_CODES.md` before changing CLI, config, templates, or plugins.
 
 ## Principles (always)
 
@@ -43,71 +38,37 @@ Build an extensible CLI framework capable of generating enterprise-grade softwar
 9. Everything is documented  
 10. Every decision has an ADR  
 
-## Design philosophy
+## Out of scope
 
-- Simple for users  
-- Flexible for developers  
-- Extensible for the future  
-- Readable over clever  
-- Maintainability over shortcuts  
-- Architecture before implementation  
-
-## Coding philosophy
-
-- Never hardcode  
-- Never duplicate  
-- Never break architecture  
-- Never introduce technical debt intentionally  
-- Always explain trade-offs  
-- Always update documentation  
-- Always update roadmap  
-
-## Out of scope (current)
-
-- Cloud
-- Authentication
-- Database
-- Dashboard
-- Billing
-- AI Chat
-- Microservices
-- Dynamic JS / shell plugins
-- Remote unsigned packs
+- Cloud, Authentication, Database, Dashboard, Billing, AI Chat, Microservices  
+- Dynamic JS / shell plugins  
+- Remote unsigned packs  
 
 ## Source layout
 
 ```
-src/domain
-src/application
-src/infrastructure
-src/interfaces/cli
-src/plugins
-src/composition
-templates/
-tests/
-examples/
+src/domain · application · infrastructure · interfaces/cli · plugins · composition
+templates/ · tests/ · examples/ · docs/ · .ai/
 ```
 
 ## Priority for any AI session
 
 1. `.ai/`  
-2. `docs/`  
+2. `docs/` (especially COMPATIBILITY)  
 3. `README.md`  
 4. Then code  
 
-## Current capabilities (track as shipped)
+## Capabilities (shipped)
 
-- [x] Documentation spine (`.ai`, `docs`, ADR, prompts)
-- [x] CLI bootstrap (`--help`, `--version` from package.json)
-- [x] `aetheris init` + package templates `default-ts-app`, `ts-lib`, `ts-cli`
-- [x] Plugin discovery, composite templates, declarative hooks (`log`)
-- [x] Integrity (sha256, exclude `plugin.json`) + `plugins hash`
-- [x] Config, dry-run, content-aware `--diff`
-- [x] `doctor`, `plugins validate`
-- [x] Application layer free of Node platform imports (v0.4.1)
-- [ ] Remote signed packs (future)
+- [x] Docs spine + ADRs + COMPATIBILITY / EXIT_CODES / RELEASE  
+- [x] CLI: init, doctor, templates list, plugins list/validate/hash  
+- [x] Dry-run, content-aware --diff, config file, --yes  
+- [x] Safe plugins (declarative log hooks, integrity exclude plugin.json)  
+- [x] Application free of Node platform imports  
+- [x] CI + CLI smoke tests + pack smoke script  
+- [ ] Tag v1.0.0 after dogfood (maintainer)
 
 ## Notes for assistants
 
-You are not a code generator. Act as Principal Architect + Senior engineers + Security + Reviewer. Design first; implement only when architecture is clear and approved.
-**Domain and application must not import `node:*` APIs.**
+Design first. **Domain and application must not import `node:*` APIs.**  
+Do not expand 1.0 surface without updating COMPATIBILITY.md.

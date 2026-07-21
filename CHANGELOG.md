@@ -2,54 +2,44 @@
 
 All notable changes to Aetheris are documented here.
 
+## 0.4.2 — RC remediation (stability)
+
+### Added (release quality only — no product features)
+- `docs/COMPATIBILITY.md` — public 1.0 supported surface + semver policy
+- `docs/EXIT_CODES.md` — automation exit codes
+- `docs/RELEASE.md` — release checklist including pack smoke
+- `SECURITY.md`, `CONTRIBUTING.md`
+- GitHub Actions CI (Node 20/22, ubuntu + windows): test + build + CLI smoke
+- `scripts/pack-smoke.sh` / `pnpm pack:smoke` — pack → clean install → version/doctor/init dry-run
+- CLI smoke tests (`tests/cli-smoke.test.ts`) against `dist` binary
+
+### Fixed
+- Generated project initial `version` is `0.0.1` (scaffold version, not Aetheris CLI version)
+
+### Packaging
+- `package.json`: `author`, `repository`, `bugs`, `homepage`
+- `files` includes SECURITY, CONTRIBUTING, scripts
+
 ## 0.4.1 — Hardening & truth
 
 ### Fixed / hardened
-- Application layer purity: tree hashing via `ITreeHasher` / `NodeTreeHasher` (no Node imports in application)
-- Integrity policy: `plugin.json` forbidden in integrity maps; discovery rejects self-hash
-- Single version source: CLI/doctor read `package.json` via `getAetherisVersion()`
-- Removed unused `IFileSystem.readFileBuffer` / dead `IClock` docs surface
-- Documentation truth pass (Product-Scope, Architecture, AI rules/context)
-- Security regression tests (integrity traversal, plugin.json ban, template path traversal)
-
-### Docs
-- ADR-0008 hardening purity & integrity policy
-- PLUGIN_LAYOUT integrity examples corrected
+- Application layer purity: tree hashing via `ITreeHasher` / `NodeTreeHasher`
+- Integrity policy: `plugin.json` forbidden in integrity maps
+- Single version source: `package.json` via `getAetherisVersion()`
+- Documentation truth pass; ADR-0008; security regression tests
 
 ## 0.4.0 — Release polish
 
-### Added
-- Content-aware `init --diff` (`create` / `change` / `same`)
-- Shared `ProjectPlanner` (DRY plan/render path)
-- `plugins hash [dir]` (+ optional `--write`) for sha256 integrity maps
-- `CHANGELOG.md`, packaging `prepack` gate
+- Content-aware `init --diff`, `ProjectPlanner`, `plugins hash`, CHANGELOG, prepack
 
-### Security
-- Diff and hash tools never execute plugin code
-- Integrity generation uses path-safe relative keys
+## 0.3.x — Extensibility & DX
 
-## 0.3.1 — DX polish
-
-- `aetheris doctor`
-- `aetheris plugins validate`
-- Path-level `init --diff` (superseded by content-aware plan in 0.4.0)
-
-## 0.3.0 — Safe extensibility
-
-- Declarative hooks (allowlist `log` only)
-- Plugin layout specification (`docs/PLUGIN_LAYOUT.md`)
-- Optional sha256 integrity verification
-- Interactive description prompt (`--yes` to skip)
-- Explicit rejection of dynamic plugin JS
+- Declarative hooks, PLUGIN_LAYOUT, integrity, doctor, plugins validate
 
 ## 0.2.0 — Generator depth
 
-- Package templates `ts-lib`, `ts-cli`
-- Plugin template packs in composite repository
-- `templates list`, dry-run, `aetheris.config.json`, richer ADR stubs
+- ts-lib/ts-cli, composite templates, dry-run, config
 
 ## 0.1.0 — Foundation
 
-- Docs spine (`.ai/`, `docs/`, ADRs, prompts)
-- Clean Architecture CLI with Commander + Handlebars
-- `init` + `default-ts-app`
+- Docs spine, Clean Architecture CLI, init + default-ts-app

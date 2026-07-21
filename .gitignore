@@ -39,6 +39,7 @@ desktop.ini
 .temp/
 tmp/
 *.local
+.pack-smoke/
 
 # Generated sample projects (local experiments)
 /demo/
@@ -46,6 +47,7 @@ tmp/
 
 # Local runtime plugin installs (examples stay under examples/plugins)
 .aetheris/
+
 # Hermes local plans (keep plans if desired — uncomment to ignore)
 # .hermes/
 

@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| Version | **0.4.1** |
-| Phase | Hardening & truth (CA purity · integrity policy · docs) |
+| Version | **0.4.2** |
+| Phase | RC remediation (stability contract · CI · pack smoke) |
 | Architecture | Modular Monolith · Clean Architecture |
 | Stack | Node.js · TypeScript · Commander · Handlebars |
 | Package manager | pnpm |
@@ -94,14 +94,18 @@ Hooks are **declarative only** (`log`). Dynamic plugin JavaScript is not execute
 1. [`.ai/AI_CONTEXT.md`](.ai/AI_CONTEXT.md) — current phase, constraints, stack
 2. [`.ai/AI_RULES.md`](.ai/AI_RULES.md) — non-negotiable rules
 3. [`.ai/AI_WORKFLOW.md`](.ai/AI_WORKFLOW.md) — how work proceeds
-4. [`docs/Vision.md`](docs/Vision.md)
-5. [`docs/Product-Scope.md`](docs/Product-Scope.md)
-6. [`docs/Architecture.md`](docs/Architecture.md)
-7. [`docs/Roadmap.md`](docs/Roadmap.md)
-8. [`docs/ADR/`](docs/ADR/) — architecture decision records
+4. [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md) — **1.0 supported surface & semver**
+5. [`docs/EXIT_CODES.md`](docs/EXIT_CODES.md)
+6. [`docs/Vision.md`](docs/Vision.md)
+7. [`docs/Product-Scope.md`](docs/Product-Scope.md)
+8. [`docs/Architecture.md`](docs/Architecture.md)
+9. [`docs/Roadmap.md`](docs/Roadmap.md)
+10. [`docs/ADR/`](docs/ADR/) — architecture decision records
+11. [`docs/RELEASE.md`](docs/RELEASE.md) · [`SECURITY.md`](SECURITY.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md)
 
 Prompts for role-based AI sessions live in [`prompts/`](prompts/).
 
+**CI tip:** always pass `--yes` (or non-TTY) for `init` in automation.
 ---
 
 ## Architecture (summary)
@@ -120,9 +124,9 @@ Principles: SOLID · Clean Architecture · Provider Pattern · Plugin Architectu
 
 ---
 
-## Out of scope (v0.1)
+## Out of scope (1.0 product)
 
-Cloud · Authentication · Database · Dashboard · Billing · AI Chat · Microservices
+Cloud · Authentication · Database · Dashboard · Billing · AI Chat · Microservices · Dynamic JS/shell plugins · Remote unsigned packs
 
 ---
 
@@ -132,18 +136,22 @@ Cloud · Authentication · Database · Dashboard · Billing · AI Chat · Micros
 pnpm install
 pnpm test
 pnpm build
-pnpm aetheris init ./tmp-demo --force
+pnpm aetheris doctor
+pnpm aetheris init tmp-demo --force --yes
+# Optional release pack smoke:
+# pnpm pack:smoke
 ```
 
-See [`.ai/AI_CHECKLIST.md`](.ai/AI_CHECKLIST.md) before merging work.
+See [`.ai/AI_CHECKLIST.md`](.ai/AI_CHECKLIST.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md) before merging work.
 
 ---
 
 ## Contributing
 
-1. Read `.ai/` and `docs/` first.
+1. Read `.ai/` and `docs/COMPATIBILITY.md` first.
 2. Do not change architecture without an ADR and approval.
-3. Every feature: docs + tests + examples + future notes + roadmap update.
+3. Do not expand 1.0 surface without a COMPATIBILITY update + MAJOR/MINOR as required.
+4. Every change: docs + tests as needed + CHANGELOG for user-visible fixes.
 
 ---
 

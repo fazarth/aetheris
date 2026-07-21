@@ -1,9 +1,18 @@
 {
   "name": "aetheris",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "AI Software Engineering Framework — CLI that generates production-ready foundations for AI-assisted development",
   "type": "module",
   "license": "MIT",
+  "author": "Tezza Fazar Tri Hidayat",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fazarth/aetheris.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fazarth/aetheris/issues"
+  },
+  "homepage": "https://github.com/fazarth/aetheris#readme",
   "bin": {
     "aetheris": "./dist/interfaces/cli/main.js"
   },
@@ -17,9 +26,12 @@
     "README.md",
     "LICENSE",
     "CHANGELOG.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
     "aetheris.config.example.json",
     ".ai",
-    "docs"
+    "docs",
+    "scripts"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -27,7 +39,8 @@
     "test:watch": "vitest",
     "aetheris": "node dist/interfaces/cli/main.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "prepack": "pnpm build && pnpm test"
+    "prepack": "pnpm build && pnpm test",
+    "pack:smoke": "bash scripts/pack-smoke.sh"
   },
   "engines": {
     "node": ">=20"
