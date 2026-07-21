@@ -1,0 +1,33 @@
+import type { GenerateResult, TemplateManifest } from '../domain/types.js';
+
+export interface IFileSystem {
+  exists(path: string): Promise<boolean>;
+  isDirectory(path: string): Promise<boolean>;
+  isEmptyDirectory(path: string): Promise<boolean>;
+  ensureDir(path: string): Promise<void>;
+  writeFile(path: string, content: string): Promise<void>;
+  readFile(path: string): Promise<string>;
+  join(...parts: string[]): string;
+  resolve(...parts: string[]): string;
+  dirname(path: string): string;
+  relative(from: string, to: string): string;
+}
+
+export interface ITemplateEngine {
+  render(source: string, variables: Record<string, unknown>): string;
+}
+
+export interface ITemplateRepository {
+  getManifest(templateId: string): Promise<TemplateManifest>;
+  listFiles(templateId: string): Promise<readonly string[]>;
+  readTemplateFile(templateId: string, relativePath: string): Promise<string>;
+}
+
+export interface ILogger {
+  info(message: string): void;
+  warn(message: string): void;
+  error(message: string): void;
+  success(message: string): void;
+}
+
+export type { GenerateResult };

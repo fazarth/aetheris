@@ -1,0 +1,7 @@
+{
+  "id": "default-ts-app",
+  "name": "Default TypeScript Application",
+  "version": "0.1.0",
+  "description": "Modular TypeScript app foundation with .ai and docs spine for AI-assisted development",
+  "engine": "handlebars"
+}

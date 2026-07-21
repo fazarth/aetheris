@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build
+dist/
+build/
+*.tsbuildinfo
+coverage/
+.vitest/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors / IDEs
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+
+# Test / temp
+.tmp/
+.temp/
+tmp/
+*.local
+
+# Generated sample projects (local experiments)
+/demo/
+/sandbox/
+.tmp/
+
+
+# Hermes local plans (keep plans if desired — uncomment to ignore)
+# .hermes/
+
+# Package managers
+.npmrc.local

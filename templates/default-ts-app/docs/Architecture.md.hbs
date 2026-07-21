@@ -1,0 +1,26 @@
+# Architecture — {{projectName}}
+
+## Style
+
+Modular Monolith with Clean Architecture boundaries.
+
+## Suggested layout
+
+```
+src/
+  domain/
+  application/
+  infrastructure/
+  interfaces/
+  composition/
+```
+
+## Dependency rule
+
+`interfaces → application → domain`  
+`infrastructure` implements application ports  
+`composition` wires dependencies  
+
+## Decisions
+
+Record architecture decisions under `docs/ADR/`.
