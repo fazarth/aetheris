@@ -14,7 +14,7 @@ Developer / AI Agent
         │
         ├── Template packs (Handlebars)
         ├── Providers (FS, logger, template engine)
-        └── Plugins (built-in + local discovery; hooks/packs contribution later)
+        └── Plugins (built-in + local discovery + declarative hooks + integrity)
 ```
 
 ## Logical layers
@@ -49,11 +49,11 @@ composition → everything (wiring only)
 | `GenerateRequest` | Name, target path, template id, force flag, variables |
 | `GenerateResult` | Output path + list of written relative paths |
 
-## Application use cases (v0.1)
+## Application use cases
 
 | Use case | Responsibility |
 |----------|----------------|
-| `InitProject` | Validate → resolve template → render → write (or dry-run plan) |
+| `InitProject` | Validate → hooks → resolve template → render → write (or dry-run plan) |
 | `GetVersion` | Return package version string |
 | `LoadPlugins` | Register built-ins, discover local plugins, populate registry |
 | `ListPlugins` | Return sorted loaded plugin descriptors |
@@ -65,7 +65,7 @@ composition → everything (wiring only)
 |------|----------------|
 | `IFileSystem` | exists, ensureDir, writeFile, readDir, isEmptyDirectory |
 | `ITemplateEngine` | render(string, vars) → string |
-| `ITemplateRepository` | getManifest, readTemplateFile, listTemplateFiles |
+| `ITemplateRepository` | getManifest, listFiles, readTemplateFile, listTemplateIds, listSummaries |
 | `ILogger` | info, warn, error, success |
 | `IPluginRegistry` | register / list / get plugin descriptors |
 | `IPluginDiscovery` | discover plugin descriptors from a source |
@@ -74,21 +74,22 @@ composition → everything (wiring only)
 
 ## Plugin model
 
-### Shipped (M2 + generator wiring)
+### Shipped (through v0.3)
 
-- **Built-in:** `core` plugin (declares `default-ts-app` template id)  
-- **Local discovery:** directories under `AETHERIS_PLUGINS_DIR` or `./.aetheris/plugins/<name>/plugin.json`  
-- **CLI:** `aetheris plugins list`, `aetheris templates list`  
-- **Policy:** package templates win on id collision; local plugin packs live under `<plugin>/templates/<id>/`  
+- **Built-in:** `core` plugin (declares `default-ts-app`, `ts-lib`, `ts-cli`)  
+- **Local discovery:** `AETHERIS_PLUGINS_DIR` or `./.aetheris/plugins/<name>/plugin.json`  
+- **CLI:** `plugins list`, `templates list`, `init --dry-run`, config defaults  
+- **Policy:** package templates win on id collision  
 - **Composite repository:** package root first, then each local plugin's `templates/` root  
+- **Hooks:** declarative allowlisted actions only (`log`) — **no dynamic JS plugins**  
+- **Integrity:** optional per-file sha256 in plugin manifest  
+- **Layout spec:** `docs/PLUGIN_LAYOUT.md`  
 
-### Declared for later
+### Explicitly rejected / deferred
 
-- Additional CLI commands from plugins  
-- Lifecycle hooks: `beforeGenerate`, `afterGenerate`  
-- Dynamic JS plugin modules  
-
-See `examples/plugins/` for a sample local plugin + `hello-lib` template.
+- Dynamic import / eval of plugin JavaScript (**rejected** for security)  
+- Remote template download (deferred until signed integrity)  
+- Additional arbitrary CLI commands from plugins (deferred) 
 
 ## Generation pipeline
 
@@ -131,13 +132,14 @@ Use typed application errors (e.g. `ValidationError`, `TargetExistsError`, `Temp
 | [0004](./ADR/0004-handlebars-templates.md) | Handlebars |
 | [0005](./ADR/0005-plugin-provider-model.md) | Provider + plugin |
 | [0006](./ADR/0006-config-and-dry-run.md) | Config defaults + dry-run |
+| [0007](./ADR/0007-declarative-hooks-and-integrity.md) | Declarative hooks + integrity |
 
 ## Future considerations
 
-- Interactive prompts (Inquirer or similar) behind a port  
-- Remote template packs with integrity checks  
+- Interactive prompts for missing non-secret fields  
+- Remote packs only with signed manifests  
 - Monorepo multi-package split if publish surface grows  
-- Dry-run and diff mode for generators  
+- Diff mode for generators  
 
 ## Non-negotiable
 

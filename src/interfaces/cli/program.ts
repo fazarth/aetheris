@@ -1,7 +1,10 @@
 import { Command } from 'commander';
 import path from 'node:path';
 import { AetherisError } from '../../domain/errors.js';
-import type { ApplicationContainer } from '../../composition/container.js';
+import {
+  promptIfNeeded,
+  type ApplicationContainer,
+} from '../../composition/container.js';
 import { DEFAULT_TEMPLATE_ID } from '../../version.js';
 
 export function buildProgram(container: ApplicationContainer): Command {
@@ -36,12 +39,14 @@ export function buildProgram(container: ApplicationContainer): Command {
     )
     .option('-f, --force', 'allow non-empty target directory', false)
     .option('--dry-run', 'preview files without writing', false)
+    .option('-y, --yes', 'skip interactive prompts', false)
     .action(async (name: string, options: {
       template: string;
       directory?: string;
       description?: string;
       force?: boolean;
       dryRun?: boolean;
+      yes?: boolean;
     }) => {
       const parent = options.directory
         ? container.fs.resolve(options.directory)
@@ -50,12 +55,20 @@ export function buildProgram(container: ApplicationContainer): Command {
       const dryRun = Boolean(options.dryRun);
 
       try {
+        let description = options.description;
+        if (!options.yes && !dryRun) {
+          description = await promptIfNeeded(
+            'Description (optional, Enter to skip): ',
+            description,
+          );
+        }
+
         const result = await container.initProject.execute({
           projectName: name,
           targetDirectory,
           templateId: options.template,
           force: Boolean(options.force),
-          description: options.description,
+          description,
           dryRun,
         });
 
@@ -107,11 +120,19 @@ export function buildProgram(container: ApplicationContainer): Command {
             plugin.templates.length > 0
               ? plugin.templates.join(', ')
               : '(none)';
+          const hooks =
+            (plugin.hooks?.beforeGenerate?.length ?? 0) +
+              (plugin.hooks?.afterGenerate?.length ?? 0) >
+            0
+              ? 'yes'
+              : 'no';
+          const integrity = plugin.integrity ? 'sha256' : 'none';
           container.logger.info(
             `  ${plugin.id}@${plugin.version}  [${plugin.source}]  ${plugin.name}`,
           );
           container.logger.info(`    ${plugin.description}`);
           container.logger.info(`    templates: ${templates}`);
+          container.logger.info(`    hooks: ${hooks}  integrity: ${integrity}`);
           container.logger.info('');
         }
       } catch (error) {

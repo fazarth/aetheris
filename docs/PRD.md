@@ -60,7 +60,7 @@ $ aetheris init inventory-api
 
 - [x] Docs spine present  
 - [x] `pnpm build` produces runnable CLI  
-- [x] `aetheris --version` → `0.1.0`  
+- [x] `aetheris --version` → current package version (`0.2.0+`)  
 - [x] `aetheris init demo` creates expected files  
 - [x] `pnpm test` passes  
 - [x] Architecture layers respected in `src/`  

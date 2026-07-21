@@ -1,36 +1,41 @@
 # Product Scope — Aetheris
 
-## In scope (v0.1 foundation)
+## In scope (shipped through v0.2)
 
-- CLI application (`aetheris`) on Node.js + TypeScript  
-- Project generation via templates (Handlebars)  
-- Default TypeScript modular application foundation  
+- CLI application (`aetheris`) on Node.js + TypeScript (ESM)  
+- Project generation via Handlebars templates  
+- Package templates: `default-ts-app`, `ts-lib`, `ts-cli`  
 - Documentation and AI context spine (`.ai/`, `docs/`, `prompts/`)  
 - Clean Architecture layout inside the CLI itself  
-- Provider interfaces for FS, templates, logging  
-- Plugin architecture **seams** (full discovery can land in M2)  
-- Tests for domain rules and `init` integration  
+- Providers: FS, templates, logging, config, plugin registry/discovery  
+- Local plugin discovery (`plugin.json`) + composite template roots  
+- `plugins list`, `templates list`  
+- Config defaults (`aetheris.config.json`)  
+- Dry-run mode (`init --dry-run`)  
+- Tests for domain rules, plugins, templates, init integration  
 - Local-first operation (no network required for core generate)
 
-## In scope (near-term after foundation)
+## In scope (v0.3 extensibility)
 
-- Additional template packs  
-- Plugin discovery and `plugins list`  
-- Config file / non-interactive variable injection  
-- `doctor` command for environment checks  
-- Stronger validation and dry-run mode  
+- Declarative generate hooks (`beforeGenerate` / `afterGenerate`) via allowlisted catalog  
+- Third-party / local plugin **layout specification** + validation  
+- Integrity checks for local plugin packs (hashes)  
+- Optional interactive prompts for missing non-secret fields  
 
-## Out of scope (explicit)
+## Explicitly deferred / not scheduled
 
-| Area | Reason |
+| Area | Status |
 |------|--------|
-| Cloud hosting / SaaS control plane | Different product |
-| Authentication / SSO | Not required for generator |
-| Database / ORM product features | Not required for generator |
-| Dashboard / admin UI product | Not required for generator |
-| Billing / subscriptions | Not required for generator |
-| AI Chat product | Aetheris enables AI workflows; it is not a chat app |
-| Microservices runtime | Modular monolith is the chosen style |
+| `doctor` command | Deferred (nice-to-have) |
+| Dynamic JS plugin modules | **Rejected for security** (declarative only) |
+| Remote template download | Deferred until signed integrity model |
+| Cloud hosting / SaaS | Out of product scope |
+| Authentication / SSO | Out of product scope |
+| Database / ORM product | Out of product scope |
+| Dashboard / admin UI | Out of product scope |
+| Billing / subscriptions | Out of product scope |
+| AI Chat product | Out of product scope |
+| Microservices runtime | Out of product scope |
 
 ## Users
 
@@ -38,10 +43,11 @@
 2. **Teams** standardizing AI-assisted delivery  
 3. **AI agents** that must respect architecture and docs  
 
-## Primary user journey (v0.1)
+## Primary user journey
 
 ```
-Install Aetheris → aetheris init my-app → open my-app → read .ai/ + docs/ → develop with AI safely
+Install Aetheris → aetheris templates list → aetheris init my-app
+  → open my-app → read .ai/ + docs/ → develop with AI safely
 ```
 
 ## Scope change process

@@ -3,5 +3,13 @@
   "name": "Example Hello Plugin",
   "version": "0.1.0",
   "description": "Sample local plugin with a mini template pack for Aetheris.",
-  "templates": ["hello-lib"]
+  "templates": ["hello-lib"],
+  "hooks": {
+    "beforeGenerate": [
+      { "action": "log", "message": "example-hello: generating {{projectName}} with {{templateId}}" }
+    ],
+    "afterGenerate": [
+      { "action": "log", "message": "example-hello: finished {{projectName}}" }
+    ]
+  }
 }

@@ -49,7 +49,8 @@ describe('Plugin registry and discovery', () => {
   it('discovers local plugin.json packs', async () => {
     const root = await tempDir();
     const pluginDir = path.join(root, 'sample-plugin');
-    await mkdir(pluginDir, { recursive: true });
+    const templateDir = path.join(pluginDir, 'templates', 'sample-pack');
+    await mkdir(templateDir, { recursive: true });
     await writeFile(
       path.join(pluginDir, 'plugin.json'),
       JSON.stringify({
@@ -58,6 +59,17 @@ describe('Plugin registry and discovery', () => {
         version: '1.2.3',
         description: 'A sample local plugin',
         templates: ['sample-pack'],
+      }),
+      'utf8',
+    );
+    await writeFile(
+      path.join(templateDir, 'template.json'),
+      JSON.stringify({
+        id: 'sample-pack',
+        name: 'Sample Pack',
+        version: '1.0.0',
+        description: 'sample',
+        engine: 'handlebars',
       }),
       'utf8',
     );

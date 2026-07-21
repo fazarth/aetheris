@@ -7,6 +7,7 @@ import {
 import type { GenerateRequest, GenerateResult } from '../domain/types.js';
 import type {
   IFileSystem,
+  IHookRunner,
   ILogger,
   ITemplateEngine,
   ITemplateRepository,
@@ -17,6 +18,7 @@ export interface InitProjectDependencies {
   readonly templates: ITemplateRepository;
   readonly engine: ITemplateEngine;
   readonly logger: ILogger;
+  readonly hooks?: IHookRunner;
 }
 
 export class InitProject {
@@ -63,6 +65,22 @@ export class InitProject {
       templateName: manifest.name,
     };
 
+    const hookCtx = {
+      projectName: projectName.value,
+      templateId: manifest.id,
+      targetDirectory,
+      dryRun,
+      variables,
+    };
+
+    if (this.deps.hooks) {
+      await this.deps.hooks.runForTemplate(
+        manifest.id,
+        'beforeGenerate',
+        hookCtx,
+      );
+    }
+
     if (!dryRun) {
       await this.deps.fs.ensureDir(targetDirectory);
     }
@@ -91,6 +109,20 @@ export class InitProject {
     }
 
     writtenFiles.sort();
+
+    if (this.deps.hooks) {
+      await this.deps.hooks.runForTemplate(
+        manifest.id,
+        'afterGenerate',
+        {
+          ...hookCtx,
+          variables: {
+            ...variables,
+            writtenFiles,
+          },
+        },
+      );
+    }
 
     if (dryRun) {
       this.deps.logger.success(

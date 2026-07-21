@@ -1,4 +1,4 @@
-import type { PluginDescriptor } from '../domain/plugin.js';
+import type { PluginDescriptor, PluginHookStep } from '../domain/plugin.js';
 import type {
   AetherisConfig,
   GenerateResult,
@@ -13,6 +13,7 @@ export interface IFileSystem {
   ensureDir(path: string): Promise<void>;
   writeFile(path: string, content: string): Promise<void>;
   readFile(path: string): Promise<string>;
+  readFileBuffer(path: string): Promise<Uint8Array>;
   join(...parts: string[]): string;
   resolve(...parts: string[]): string;
   dirname(path: string): string;
@@ -52,4 +53,23 @@ export interface IConfigLoader {
   load(): Promise<AetherisConfig>;
 }
 
-export type { GenerateResult, TemplateSummary, AetherisConfig };
+export type HookPhase = 'beforeGenerate' | 'afterGenerate';
+
+export interface HookRunContext {
+  readonly phase: HookPhase;
+  readonly projectName: string;
+  readonly templateId: string;
+  readonly targetDirectory: string;
+  readonly dryRun: boolean;
+  readonly variables: Record<string, unknown>;
+}
+
+export interface IHookRunner {
+  runForTemplate(
+    templateId: string,
+    phase: HookPhase,
+    ctx: Omit<HookRunContext, 'phase'>,
+  ): Promise<void>;
+}
+
+export type { GenerateResult, TemplateSummary, AetherisConfig, PluginHookStep };

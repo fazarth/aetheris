@@ -16,15 +16,7 @@ Each plugin is a directory containing `plugin.json` and optional template packs:
       ...files (.hbs optional)
 ```
 
-```json
-{
-  "id": "example-hello",
-  "name": "Example Hello Plugin",
-  "version": "0.1.0",
-  "description": "…",
-  "templates": ["hello-lib"]
-}
-```
+See the normative layout: `docs/PLUGIN_LAYOUT.md`.
 
 ## Try it
 
@@ -34,7 +26,9 @@ cp -r examples/plugins/example-hello .aetheris/plugins/
 pnpm build
 pnpm aetheris plugins list
 pnpm aetheris templates list
-pnpm aetheris init demo --template hello-lib --directory .tmp --force
+pnpm aetheris init demo --template hello-lib --directory .tmp --force --yes
 ```
 
 **Resolution policy:** package templates win over plugin templates when ids collide.
+
+**Security:** hooks are declarative (`log` only). Optional `integrity.sha256` maps are verified at discovery. No plugin JS is executed.

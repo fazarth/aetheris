@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| Version | **0.2.0** |
-| Phase | Generator Depth (complete) |
+| Version | **0.3.0** |
+| Phase | Extensibility (safe) complete |
 | Architecture | Modular Monolith · Clean Architecture |
 | Stack | Node.js · TypeScript · Commander · Handlebars |
 | Package manager | pnpm |
@@ -48,11 +48,8 @@ pnpm aetheris init my-cli --template ts-cli
 # Preview without writing files
 pnpm aetheris init preview-app --dry-run
 
-# List built-in + local plugins
-pnpm aetheris plugins list
-
-# List package + plugin templates
-pnpm aetheris templates list
+# Skip optional interactive description prompt
+pnpm aetheris init my-app --yes
 ```
 
 Generated projects include `.ai/`, `docs/`, and a modular TypeScript skeleton ready for AI-assisted development.
@@ -73,7 +70,9 @@ CLI flags override config values.
 
 ### Local plugins
 
-By default Aetheris scans `./.aetheris/plugins/*/plugin.json` (or `AETHERIS_PLUGINS_DIR`). Plugin template packs live under `templates/<id>/` inside the plugin folder. See [`examples/plugins/`](examples/plugins/).
+By default Aetheris scans `./.aetheris/plugins/*/plugin.json` (or `AETHERIS_PLUGINS_DIR`). Plugin template packs live under `templates/<id>/` inside the plugin folder. Layout + integrity rules: [`docs/PLUGIN_LAYOUT.md`](docs/PLUGIN_LAYOUT.md). See [`examples/plugins/`](examples/plugins/).
+
+Hooks are **declarative only** (`log`). Dynamic plugin JavaScript is not executed.
 
 ---
 

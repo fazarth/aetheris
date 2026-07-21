@@ -1,4 +1,7 @@
 import path from 'node:path';
+import { createInterface } from 'node:readline/promises';
+import { stdin as input, stdout as output } from 'node:process';
+import { DeclarativeHookRunner } from '../application/declarative-hook-runner.js';
 import { GetVersion } from '../application/get-version.js';
 import { InitProject } from '../application/init-project.js';
 import { ListPlugins } from '../application/list-plugins.js';
@@ -7,6 +10,7 @@ import { LoadPlugins } from '../application/load-plugins.js';
 import type {
   AetherisConfig,
   IFileSystem,
+  IHookRunner,
   ILogger,
   IPluginDiscovery,
   IPluginRegistry,
@@ -30,6 +34,7 @@ export interface ApplicationContainer {
   readonly logger: ILogger;
   readonly plugins: IPluginRegistry;
   readonly config: AetherisConfig;
+  readonly hooks: IHookRunner;
   readonly initProject: InitProject;
   readonly getVersion: GetVersion;
   readonly listPlugins: ListPlugins;
@@ -42,9 +47,7 @@ export interface CreateContainerOptions {
   logger?: ILogger;
   discoveries?: readonly IPluginDiscovery[];
   disableDefaultLocalDiscovery?: boolean;
-  /** Working directory for config + default plugin discovery (default: process.cwd()). */
   cwd?: string;
-  /** Inject config in tests (skips file load). */
   config?: AetherisConfig;
 }
 
@@ -107,6 +110,7 @@ export async function createContainer(
   }).execute();
 
   const templates = buildTemplateRepository(packageTemplatesRoot, registry);
+  const hooks = new DeclarativeHookRunner(registry, engine, logger);
 
   const packageIds = new Set(
     await new FileTemplateRepository(packageTemplatesRoot).listTemplateIds(),
@@ -135,9 +139,31 @@ export async function createContainer(
     logger,
     plugins: registry,
     config,
-    initProject: new InitProject({ fs, templates, engine, logger }),
+    hooks,
+    initProject: new InitProject({ fs, templates, engine, logger, hooks }),
     getVersion: new GetVersion(),
     listPlugins: new ListPlugins(registry),
     listTemplates: new ListTemplates(templates),
   };
+}
+
+/** Optional interactive prompt for missing non-secret description (stdlib only). */
+export async function promptIfNeeded(
+  question: string,
+  current?: string,
+): Promise<string | undefined> {
+  if (current?.trim()) {
+    return current;
+  }
+  if (!input.isTTY || !output.isTTY) {
+    return current;
+  }
+
+  const rl = createInterface({ input, output });
+  try {
+    const answer = (await rl.question(question)).trim();
+    return answer || undefined;
+  } finally {
+    rl.close();
+  }
 }

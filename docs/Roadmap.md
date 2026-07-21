@@ -46,16 +46,19 @@
 - [x] Config file defaults (`aetheris.config.json`)  
 - [x] Richer generated Architecture/ADR stubs  
 
-## Version 0.3.x — Extensibility (planned)
+## Version 0.3.0 — Extensibility (safe)
 
-- Hook system maturity (`beforeGenerate` / `afterGenerate`)  
-- Third-party template layout specification  
-- Integrity checks for external packs  
-- Interactive prompts  
+**Status:** Done  
+
+- [x] Declarative hooks (`beforeGenerate` / `afterGenerate`, allowlist `log` only)  
+- [x] Third-party / local plugin layout specification (`docs/PLUGIN_LAYOUT.md`)  
+- [x] Integrity checks for local plugin packs (optional sha256)  
+- [x] Optional interactive description prompt (`--yes` to skip)  
+- [x] Explicit rejection of dynamic JS plugin execution  
 
 ## Explicitly not scheduled
 
-Cloud · Auth · Database product · Dashboard · Billing · AI Chat · Microservices platform  
+Cloud · Auth · Database product · Dashboard · Billing · AI Chat · Microservices platform · Remote unsigned packs · Shell plugin hooks  
 
 ## Change process
 

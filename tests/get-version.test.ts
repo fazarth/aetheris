@@ -3,6 +3,6 @@ import { GetVersion } from '../src/application/get-version.js';
 
 describe('GetVersion', () => {
   it('returns package version', () => {
-    expect(new GetVersion().execute()).toBe('0.2.0');
+    expect(new GetVersion().execute()).toBe('0.3.0');
   });
 });

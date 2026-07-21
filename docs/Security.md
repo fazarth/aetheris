@@ -1,56 +1,70 @@
 # Security — Aetheris
 
-## Threat model (v0.1)
+## Threat model (v0.2+)
 
-Aetheris is a **local CLI** that writes files based on local templates. Primary risks:
+Aetheris is a **local CLI** that writes files from **local** package and plugin templates. Primary risks:
 
-1. **Path traversal** via malicious project names or target paths  
+1. **Path traversal** via malicious project names, template relative paths, or plugin file maps  
 2. **Overwrite** of existing user data  
-3. **Prototype pollution / unsafe template execution** (mitigated by Handlebars, no arbitrary JS eval)  
-4. **Future** remote templates (not in v0.1) — supply chain risk  
+3. **Unsafe template execution** (mitigated: Handlebars only; no JS eval; no shell post-steps)  
+4. **Malicious local plugins** under `.aetheris/plugins` (user-controlled trust boundary)  
+5. **Future remote packs** — supply chain (not enabled; integrity designed for local packs first)
 
 ## Controls
 
 ### Path & name validation
 
-- Project names must match a safe pattern (e.g. alphanumeric, dash, underscore; no `..`, no path separators)  
-- Resolve target path and ensure it stays within the intended parent when applicable  
+- Project names: single segment; alphanumeric start; `A-Za-z0-9._-` only; no `..`, `/`, `\`, null bytes; max 128 chars  
+- Template relative paths: reject `..`, absolute paths, and leading `/`  
+- Plugin ids: lowercase safe segment only  
 - Refuse to write if target exists and is non-empty unless `--force`  
+- `init --dry-run` never writes  
 
-### Templates
+### Templates & plugins
 
-- v0.1 templates are **local, package-shipped** only  
-- Do not execute shell scripts from templates automatically in v0.1  
-- Handlebars logic-less rendering only  
+- Package templates ship inside the repo/package  
+- Local plugins are **metadata + static template files** only  
+- **No dynamic import / eval of plugin JavaScript**  
+- Hooks are **declarative** and only invoke a built-in allowlisted catalog  
+- Optional integrity hashes on plugin packs verified at discovery  
+- Handlebars rendering only (`noEscape` for file generation; not a browser XSS surface)
 
 ### Secrets
 
 - No API keys required for core commands  
 - Never commit `.env` or credentials  
-- Generated projects should include `.gitignore` covering env files  
+- Generated projects include `.gitignore` covering env files  
 
 ### Dependencies
 
-- Prefer minimal dependency surface  
-- Review new deps for maintainer health and permissions  
+- Minimal runtime surface: `commander`, `handlebars`  
+- Prefer stdlib for FS, path, crypto  
 
 ### CLI output
 
 - Do not print secrets  
-- Errors should not leak absolute environment details unnecessarily (balance with debuggability)
+- Errors include codes (`VALIDATION_ERROR`, `TARGET_EXISTS`, …) for automation  
+
+## Trust boundary
+
+| Source | Trust |
+|--------|--------|
+| Package `templates/` | Trusted (release artifact) |
+| `./.aetheris/plugins` / `AETHERIS_PLUGINS_DIR` | **User-trusted local** — treat like code you chose to install |
+| Remote URLs | **Not supported** |
 
 ## Incident / vulnerability handling
 
 1. Reproduce with minimal fixture  
-2. Patch validation / FS layer  
+2. Patch validation / FS / integrity layer  
 3. Add regression test  
-4. Note in changelog / security section if released  
+4. Note in security section if released  
 
 ## Future considerations
 
-- Checksums for remote template packs  
-- Sandboxed post-generate hooks  
-- Explicit trust model for third-party plugins  
+- Remote packs only behind explicit checksum + signed manifest  
+- Sandboxed post-generate process hooks (if ever needed)  
+- Explicit trust policy file for third-party plugins  
 
 ## Out of scope security product features
 

@@ -5,10 +5,10 @@
 | Field | Value |
 |-------|--------|
 | Name | Aetheris |
-| Version | 0.2.0 |
+| Version | 0.3.0 |
 | Type | AI Software Engineering Framework (CLI generator) |
-| Phase | Generator Depth complete; Extensibility next |
-| Milestone | v0.2.0 Generator Depth |
+| Phase | Extensibility (safe) complete |
+| Milestone | v0.3.0 Extensibility |
 | Architecture | Modular Monolith |
 | Backend runtime | Node.js + TypeScript (ESM) |
 | CLI | Commander |
@@ -105,8 +105,12 @@ examples/
 - [x] Config defaults: `aetheris.config.json`
 - [x] Dry-run: `init --dry-run`
 - [x] Richer generated ADR stubs on default / lib / cli packs
-- [ ] Interactive prompts
-- [ ] Generate hooks (`beforeGenerate` / `afterGenerate`)
+- [x] Declarative generate hooks (allowlist `log` only)
+- [x] Plugin layout specification (`docs/PLUGIN_LAYOUT.md`)
+- [x] Optional local plugin integrity (sha256)
+- [x] Optional interactive description prompt (`--yes` skips)
+- [ ] Remote signed packs (future)
+- [ ] Diff mode for generators (future)
 
 ## Notes for assistants
 
